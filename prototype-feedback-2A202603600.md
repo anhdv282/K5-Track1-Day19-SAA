@@ -1,7 +1,7 @@
 # Prototype Feedback Note — Nguyễn Văn Ngọc Sơn (2A202603600)
 
 **Họ tên người phỏng vấn:** Nguyễn Văn Ngọc Sơn · **Mã học viên:** 2A202603600
-**Tester / Bối cảnh:** ……… (người đã phỏng vấn ở ngày 17)
+**Tester / Bối cảnh:** P01 — Nguyễn Xuân Khánh Linh (phỏng vấn ngày 17)
 **Ngày test:** ……… · **Thời lượng:** ……… phút
 **Relevant Context Question:** “Gần đây bạn có từng gặp khó khăn khi ……… không?” → Trả lời: ………
 

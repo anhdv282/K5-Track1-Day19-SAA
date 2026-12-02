@@ -1,7 +1,7 @@
 # Prototype Feedback Note — Đặng Việt Anh (2A202603685)
 
 **Họ tên người phỏng vấn:** Đặng Việt Anh · **Mã học viên:** 2A202603685
-**Tester / Bối cảnh:** ……… (người đã phỏng vấn ở ngày 17)
+**Tester / Bối cảnh:** P02 — Hiếu (phỏng vấn ngày 17)
 **Ngày test:** ……… · **Thời lượng:** ……… phút
 **Relevant Context Question:** “Gần đây bạn có từng gặp khó khăn khi ……… không?” → Trả lời: ………
 

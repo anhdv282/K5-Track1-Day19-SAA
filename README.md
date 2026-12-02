@@ -19,9 +19,14 @@
   - **Job:** ghi nhớ và hoàn tất thanh toán đúng thời điểm
   - **Barrier:** thông tin chia tiền gửi chậm, sau khi trải nghiệm đã qua nên dễ bị lãng quên
   - **Consequence:** thanh toán chậm hoặc bỏ sót; người chia tiền không nhận đủ tiền
-- **Bằng chứng từ ngày 17 (trích Insight Summary):** [NHÓM TỰ DÁN: 1–2 câu/insight thật từ Insight Summary ngày 17]
-- **Insight làm điểm tựa:** [NHÓM TỰ ĐIỀN: insight nào trong 3 insight]
-- **Ẩn số then chốt chưa được chứng minh:** Người dùng trả muộn là do **quên/thiếu nhắc đúng lúc**, hay do **không có cách trả nhanh** hoặc **không tin số tiền được chia**? (Nhắc đúng lúc có thực sự làm họ trả sớm hơn không?)
+- **Bằng chứng từ ngày 17 (trích Insight Summary / Chặng 3):**
+  - Insight: "Chỗ chậm phụ thuộc vào người trả hộ (gửi bill, chia tiền, gửi QR hoặc số tài khoản), không phải trí nhớ hay thao tác của người chuyển" (3/3 phỏng vấn).
+  - P01 Khánh Linh: *"Chắc phải sau đấy phải hai ba hôm đấy."* (chờ người trả hộ gửi bill, chuyển chậm 2–3 hôm)
+  - P02 Hiếu: *"Có người trả hộ rồi cứ việc đợi rồi nó báo tiền cho mình chuyển thôi."*
+  - P03 Đoàn: *"Tầm 2 tiếng sau thì bạn ấy gửi hóa đơn vào nhóm Zalo."* (chờ ~2 tiếng + ~15 phút lấy số tài khoản)
+  - Khi có QR kèm số tiền: *"mình chuyển ngay tại quán và mình không có phải chờ hay là hỏi gì thêm."* (P03)
+- **Insight làm điểm tựa:** Insight mới ở Chặng 3 ngày 17 — thông tin chia tiền đến muộn từ phía người trả hộ là nguyên nhân chính khiến trả chậm (hướng Pivot/Refine).
+- **Ẩn số then chốt chưa được chứng minh:** Ngày 17 chỉ chứng minh được việc **chờ** thông tin muộn (trả chậm vài tiếng đến 2–3 hôm). **Chưa có bằng chứng** là người dùng *quên* hoặc *bỏ sót* khoản, và 0/3 kể lần sai sót hay người chia không nhận đủ tiền. Buổi test cần trả lời: khi thông tin chia tiền đến muộn, người dùng có thật sự quên/trì hoãn không, và nhắc đúng lúc hoặc có sẵn QR kèm số tiền có giúp họ trả sớm hơn không?
 
 ## 3. Three Solution Options
 

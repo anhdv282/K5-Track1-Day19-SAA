@@ -11,8 +11,8 @@ Khi tham gia chi tiêu chung và nhận bảng chia tiền muộn, người than
 | Barrier | Thông tin chia gửi chậm, trải nghiệm đã qua nên dễ quên |
 | Consequence | Trả chậm/sót; người chia tiền không nhận đủ |
 
-- Bằng chứng ngày 17: [NHÓM TỰ DÁN trích dẫn thật từ Insight Summary]
-- Ẩn số then chốt: Người dùng trả muộn là do quên/thiếu nhắc đúng lúc, hay do không có cách trả nhanh hoặc không tin số tiền được chia?
+- Bằng chứng ngày 17: Insight "chỗ chậm phụ thuộc vào người trả hộ, không phải trí nhớ hay thao tác của người chuyển" (3/3 PV). P01: *"Chắc phải sau đấy phải hai ba hôm đấy."* P03: *"Tầm 2 tiếng sau thì bạn ấy gửi hóa đơn vào nhóm Zalo."* P02: *"cứ việc đợi rồi nó báo tiền cho mình chuyển thôi."*
+- Ẩn số then chốt: Ngày 17 chưa chứng minh người dùng *quên/bỏ sót*, mới thấy *chờ muộn* (0/3 kể sai sót hay người chia thiếu tiền). Nhắc đúng lúc / QR kèm số tiền có giúp trả sớm hơn không?
 
 ## 2. Solution Parking Lot (ý tưởng từ ngày 17)
 | # | Ý tưởng | Cơ chế | Chọn làm option? |
