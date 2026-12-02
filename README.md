@@ -7,18 +7,19 @@
 
 - **Case nghiên cứu (giữ từ ngày 17):** Chia tiền và hoàn trả trong chi tiêu chung của nhóm
 - **Người dùng mục tiêu:** Thành viên nhóm phải thanh toán lại phần chia của mình
-- **Tóm tắt bối cảnh:** Case 3 ngày 17 (ví điện tử: chuyển tiền bằng một câu) ban đầu giả định chỗ vướng nằm ở thao tác chuyển tiền. Qua 3 phỏng vấn người vừa hoàn lại tiền ăn cho bạn đã trả hộ (P01 Khánh Linh, P02 Hiếu, P03 Đoàn), nhóm thấy thao tác chuyển không khó (quét QR là xong); phần lớn thời gian trôi qua ở khâu chờ người trả hộ gửi bill, báo số tiền và gửi QR hoặc số tài khoản (từ vài tiếng đến 2–3 hôm). Nhóm vì vậy điều chỉnh (Refine) trọng tâm từ "chuyển tiền nhanh hơn" sang "thông tin chia tiền đến muộn khiến người nợ dễ trì hoãn hoặc quên". Chưa có bằng chứng người dùng thật sự quên, đó là ẩn số buổi test ngày 19 cần trả lời.
+- **Tóm tắt bối cảnh:** Case 3 ngày 17 (ví điện tử: chuyển tiền bằng một câu) ban đầu giả định chỗ vướng nằm ở thao tác chuyển tiền. Qua 3 phỏng vấn người vừa hoàn lại tiền ăn cho bạn đã trả hộ (P01 Khánh Linh, P02 Hiếu, P03 Đoàn), nhóm thấy thao tác chuyển không khó (quét QR là xong); phần lớn thời gian trôi qua ở khâu chờ người trả hộ gửi bill, báo số tiền và gửi QR hoặc số tài khoản (từ vài tiếng đến 2–3 hôm). Nhóm vì vậy điều chỉnh (Refine) trọng tâm từ "chuyển tiền nhanh hơn" sang "thông tin chia tiền đến muộn khiến trả chậm". Việc người dùng có quên hay không chưa được chứng minh, đó là ẩn số buổi test ngày 19.
 
 ## 2. Hypothesis Problem
 
 > Khi **[Situation]**, **[User]** gặp khó khi **[Job]** bởi vì **[Barrier]**, dẫn đến **[Consequence]**.
 
-- **Hypothesis Problem của nhóm:** Khi tham gia chi tiêu chung và nhận bảng chia tiền muộn, người thanh toán gặp khó khi ghi nhớ và hoàn tất thanh toán đúng thời điểm bởi vì thông tin chia tiền được gửi chậm sau khi trải nghiệm đã qua nên dễ trôi qua hoặc bị lãng quên, dẫn đến tình trạng thanh toán chậm hoặc bỏ sót khoản cần trả, khiến người đứng ra chia tiền không nhận đủ tiền.
-  - **Situation:** tham gia chi tiêu chung và nhận bảng chia tiền muộn
-  - **User:** thành viên nhóm phải thanh toán lại phần chia
-  - **Job:** ghi nhớ và hoàn tất thanh toán đúng thời điểm
-  - **Barrier:** thông tin chia tiền gửi chậm, sau khi trải nghiệm đã qua nên dễ bị lãng quên
-  - **Consequence:** thanh toán chậm hoặc bỏ sót; người chia tiền không nhận đủ tiền
+- **Hypothesis Problem của nhóm:** Khi đi ăn/đi chơi nhóm và có một người trả hộ trước, người được trả hộ gặp khó khi hoàn lại đúng phần của mình sớm bởi vì thông tin chia tiền (bill, số tiền, QR hoặc số tài khoản) được người trả hộ gửi muộn, sau khi buổi đi đã qua, dẫn đến trả chậm từ vài tiếng đến 2–3 hôm và người trả hộ phải giục.
+  - **Situation:** đi ăn/đi chơi nhóm, một người trả hộ trước, thông tin chia tiền gửi muộn
+  - **User:** người được trả hộ (người phải hoàn lại tiền)
+  - **Job:** hoàn lại đúng phần của mình sớm
+  - **Barrier:** thông tin chia tiền (bill, số tiền, QR/số tài khoản) đến muộn, sau khi buổi đi đã qua
+  - **Consequence:** trả chậm vài tiếng đến 2–3 hôm, người trả hộ phải giục
+- **Liên hệ với solution gốc (Case 3, ô "Nói hoặc gõ"):** giữ nguyên case và user. Solution gốc giả định chỗ vướng ở thao tác chuyển; ngày 17 nhóm đã Refine sang khâu thông tin đến muộn. Ba option ngày 19 vẫn nằm trong ví/app chuyển tiền và có thể tái dùng ý tưởng ô "Nói hoặc gõ" làm một cơ chế.
 - **Bằng chứng từ ngày 17 (trích Insight Summary / Chặng 3):**
   - Insight: "Chỗ chậm phụ thuộc vào người trả hộ (gửi bill, chia tiền, gửi QR hoặc số tài khoản), không phải trí nhớ hay thao tác của người chuyển" (3/3 phỏng vấn).
   - P01 Khánh Linh: *"Chắc phải sau đấy phải hai ba hôm đấy."* (chờ người trả hộ gửi bill, chuyển chậm 2–3 hôm)
@@ -26,7 +27,7 @@
   - P03 Đoàn: *"Tầm 2 tiếng sau thì bạn ấy gửi hóa đơn vào nhóm Zalo."* (chờ ~2 tiếng + ~15 phút lấy số tài khoản)
   - Khi có QR kèm số tiền: *"mình chuyển ngay tại quán và mình không có phải chờ hay là hỏi gì thêm."* (P03)
 - **Insight làm điểm tựa:** Insight mới ở Chặng 3 ngày 17 — thông tin chia tiền đến muộn từ phía người trả hộ là nguyên nhân chính khiến trả chậm (hướng Pivot/Refine).
-- **Ẩn số then chốt chưa được chứng minh:** Ngày 17 chỉ chứng minh được việc **chờ** thông tin muộn (trả chậm vài tiếng đến 2–3 hôm). **Chưa có bằng chứng** là người dùng *quên* hoặc *bỏ sót* khoản, và 0/3 kể lần sai sót hay người chia không nhận đủ tiền. Buổi test cần trả lời: khi thông tin chia tiền đến muộn, người dùng có thật sự quên/trì hoãn không, và nhắc đúng lúc hoặc có sẵn QR kèm số tiền có giúp họ trả sớm hơn không?
+- **Ẩn số then chốt chưa được chứng minh:** Ngày 17 chỉ thấy *chờ muộn*; chưa có bằng chứng người dùng *quên* hay *trì hoãn* vì thông tin đến muộn, và 0/3 kể sai sót hay người chia thiếu tiền. Buổi test cần trả lời: khi thông tin đã đến, cái gì quyết định họ trả ngay hay để lại: có sẵn QR kèm số tiền, một lời nhắc, hay việc nhập lệnh nhanh?
 
 ## 3. Three Solution Options
 

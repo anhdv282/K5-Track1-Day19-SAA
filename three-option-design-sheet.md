@@ -1,18 +1,19 @@
 # Three-Option Design Sheet — Nhóm SAA
 
 ## 1. Hypothesis Problem
-Khi tham gia chi tiêu chung và nhận bảng chia tiền muộn, người thanh toán gặp khó khi ghi nhớ và hoàn tất thanh toán đúng thời điểm bởi vì thông tin chia tiền được gửi chậm sau khi trải nghiệm đã qua nên dễ trôi qua hoặc bị lãng quên, dẫn đến tình trạng thanh toán chậm hoặc bỏ sót khoản cần trả, khiến người đứng ra chia tiền không nhận đủ tiền.
+Khi đi ăn/đi chơi nhóm và có một người trả hộ trước, người được trả hộ gặp khó khi hoàn lại đúng phần của mình sớm bởi vì thông tin chia tiền (bill, số tiền, QR hoặc số tài khoản) được người trả hộ gửi muộn, sau khi buổi đi đã qua, dẫn đến trả chậm từ vài tiếng đến 2–3 hôm và người trả hộ phải giục.
 
 | Thành tố | Nội dung |
 |---|---|
-| Situation | Tham gia chi tiêu chung, nhận bảng chia tiền muộn |
-| User | Thành viên nhóm phải thanh toán lại phần chia |
-| Job | Ghi nhớ và hoàn tất thanh toán đúng thời điểm |
-| Barrier | Thông tin chia gửi chậm, trải nghiệm đã qua nên dễ quên |
-| Consequence | Trả chậm/sót; người chia tiền không nhận đủ |
+| Situation | Đi ăn/đi chơi nhóm, một người trả hộ, thông tin chia tiền gửi muộn |
+| User | Người được trả hộ (người phải hoàn lại tiền) |
+| Job | Hoàn lại đúng phần của mình sớm |
+| Barrier | Bill, số tiền, QR/số tài khoản đến muộn sau buổi đi |
+| Consequence | Trả chậm vài tiếng đến 2–3 hôm, người trả hộ phải giục |
 
 - Bằng chứng ngày 17: Insight "chỗ chậm phụ thuộc vào người trả hộ, không phải trí nhớ hay thao tác của người chuyển" (3/3 PV). P01: *"Chắc phải sau đấy phải hai ba hôm đấy."* P03: *"Tầm 2 tiếng sau thì bạn ấy gửi hóa đơn vào nhóm Zalo."* P02: *"cứ việc đợi rồi nó báo tiền cho mình chuyển thôi."*
-- Ẩn số then chốt: Ngày 17 chưa chứng minh người dùng *quên/bỏ sót*, mới thấy *chờ muộn* (0/3 kể sai sót hay người chia thiếu tiền). Nhắc đúng lúc / QR kèm số tiền có giúp trả sớm hơn không?
+- Ẩn số then chốt: Ngày 17 chỉ thấy *chờ muộn*, chưa thấy *quên* (0/3 kể sai sót hay người chia thiếu tiền). Khi thông tin đã đến, điều gì khiến người dùng trả ngay hay để lại: QR kèm số tiền, lời nhắc, hay nhập lệnh nhanh?
+- Solution gốc (Case 3, ô "Nói hoặc gõ"): giữ trong phạm vi ví/app chuyển tiền, dùng làm một cơ chế trong 3 option.
 
 ## 2. Solution Parking Lot (ý tưởng từ ngày 17)
 | # | Ý tưởng | Cơ chế | Chọn làm option? |
