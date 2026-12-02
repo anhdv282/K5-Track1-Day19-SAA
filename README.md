@@ -36,7 +36,7 @@ Chi tiết xem [three-option-design-sheet.md](three-option-design-sheet.md). Lin
 
 | Option | Cơ chế hoạt động (ngắn gọn) | Mức tự trị Người–AI | Link prototype |
 |---|---|---|---|
-| A | Người dùng tự mở app, gõ đủ câu lệnh (người nhận + số tiền + nội dung); AI chỉ khớp tên với danh bạ/lịch sử chuyển tiền và đưa danh sách để người dùng tự chọn; chuyển sau khi xác nhận PIN/vân tay | Thấp (User-led / Copilot) | [prototype-A](prototype/prototype-A/index.html) · https://claude.ai/artifact/5wfEH6D4YHQXbjUJV7E2ix (chưa mở public) |
+| A | Người dùng tự mở app, gõ đủ câu lệnh (người nhận + số tiền + nội dung); AI chỉ khớp tên với danh bạ/lịch sử chuyển tiền và đưa danh sách để người dùng tự chọn; chuyển sau khi xác nhận PIN/vân tay | Thấp (User-led / Copilot) | [Chuyển tiền bằng một câu](https://claude.ai/artifact/5wfEH6D4YHQXbjUJV7E2ix) · [mã nguồn](prototype/prototype-A/index.html) |
 | B | ……… | Trung bình (Co-creation) | ……… |
 | C | ……… | Cao (AI-initiated with review) | ……… |
 
