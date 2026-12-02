@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Option A — Chuyển tiền bằng một câu</title>
+<style>
+/* Khung giao diện dùng chung với Option C (giữ 70% giống nhau) */
+*{box-sizing:border-box;margin:0;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+body{background:#eef0f4;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px;color:#1d2433}
+#phone{width:390px;max-width:100%;height:780px;background:#fff;border-radius:30px;border:2px solid #cdd3dc;position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 30px #0001}
+#bar{padding:14px 18px 10px;font-size:13px;color:#7a8499;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eef0f4}
+#bar b{color:#1d2433;font-size:15px}
+#body{flex:1;overflow-y:auto;padding:14px 16px}
+#status{display:flex;justify-content:space-between;padding:10px 22px 4px;font-size:12px;font-weight:600;background:#fff}
+#status.dark{background:#0068ff;color:#fff}#status.teal{background:#0f8f7e;color:#fff}#status.os{background:#1d2a44;color:#fff}
+#nav{display:flex;justify-content:center;align-items:center;height:34px;background:#fff;border-top:1px solid #eef0f4}
+#nav button{border:0;background:#eef0f4;color:#566;padding:6px 18px;border-radius:99px;font-size:12px;cursor:pointer}#nav button:hover{background:#dfe4ee}
+#bar.zalo{background:#0068ff;color:#dbe8ff;border:0}#bar.zalo b{color:#fff}
+#bar.wallet{background:#0f8f7e;color:#d8f3ee;border:0}#bar.wallet b{color:#fff}
+#os{height:100%;background:linear-gradient(160deg,#1d2a44,#3b4f7a);padding:40px 22px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px 8px;align-content:start}
+.app{text-align:center;color:#fff;font-size:11px;cursor:pointer}
+.app i{display:flex;width:56px;height:56px;border-radius:14px;margin:0 auto 6px;align-items:center;justify-content:center;font-size:26px;font-style:normal}
+.app.dead{opacity:.55;cursor:default}
+.chatbg{background:#e9eef8;margin:-14px -16px;padding:14px 16px;min-height:calc(100% + 28px);display:flex;flex-direction:column}
+.inputbar{margin:auto -16px -14px;background:#fff;border-top:1px solid #dfe5ef;padding:10px 14px;font-size:13px;color:#98a1b3}
+.btn{border:0;border-radius:10px;padding:11px 14px;font-size:14px;font-weight:600;cursor:pointer;margin:4px 6px 0 0}
+.p{background:#0a56d6;color:#fff}.s{background:#e8edf5;color:#223}.g{background:#fff;border:1px solid #c5ccd8;color:#445}.r{background:#fff;border:1px solid #e3b4b0;color:#b3261e}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.card{border:1px solid #dde3ec;border-radius:14px;padding:14px;margin-bottom:12px;font-size:14px}
+.chip{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:#dce9ff;color:#0a3d91;margin-right:4px}
+.badge{font-size:11px;background:#fff1c9;color:#6a4b00;border-radius:6px;padding:2px 6px}
+.warn{background:#fff6dc;border:1px solid #f0c64a;border-radius:10px;padding:10px;font-size:13px;color:#5d4200;margin:10px 0}
+.note{font-size:12px;color:#6b7488;line-height:1.45;margin-top:6px}
+.amount{font-size:30px;font-weight:700;color:#0a3d91;margin:6px 0}
+.bub{max-width:82%;padding:9px 12px;border-radius:14px;background:#f1f3f8;font-size:14px;margin:8px 0;line-height:1.4}
+.bub small{display:block;color:#7a8499;font-size:11px;margin-bottom:2px}
+.me{margin-left:auto;background:#dce9ff}
+.bill{width:150px;height:96px;background:#fafafa;border:1px dashed #c9cfda;border-radius:8px;font-size:11px;padding:8px;color:#666;line-height:1.5;margin-top:4px}
+.task{background:#1d2433;color:#fff;border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.5;margin-bottom:10px}
+.task a{color:#9bbdf2;cursor:pointer;margin-left:6px}
+label{font-size:12px;color:#6b7488;display:block;margin:10px 0 4px}
+input{width:100%;border:1.5px solid #c5ccd8;border-radius:10px;padding:10px;font-size:15px}
+.field{border:1.5px solid #c5ccd8;border-radius:10px;padding:10px;font-size:15px;cursor:pointer;display:flex;justify-content:space-between}
+#modal{position:absolute;inset:0;background:#0007;display:none;align-items:flex-end}
+#modal.on{display:flex}
+#sheet{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:18px;max-height:85%;overflow:auto}
+.dots{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid #0a56d6;display:block}.dots i.f{background:#0a56d6}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pad button{padding:14px;font-size:20px;border:0;border-radius:12px;background:#f1f3f8;cursor:pointer}
+#toast{position:absolute;left:16px;right:16px;bottom:64px;background:#1d2433;color:#fff;border-radius:12px;padding:11px 14px;font-size:13px;display:none;justify-content:space-between;align-items:center;gap:8px}
+#toast.on{display:flex}#toast a{color:#9bbdf2;font-weight:700;cursor:pointer}
+.opt{border:1.5px solid #dde3ec;border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;font-size:14px}
+.opt:hover{border-color:#0a56d6}
+#reset{margin-top:12px;font-size:12px;color:#7a8499;cursor:pointer;text-decoration:underline;background:none;border:0}
+.cmd{display:flex;gap:6px;align-items:center}
+.cmd input{flex:1;min-width:0}
+.cmd .btn{margin:0}
+.err{font-size:12px;color:#b3261e;margin-top:6px}
+a.lk{color:#0a56d6;cursor:pointer;text-decoration:underline}
+#log{display:none;position:fixed;right:12px;top:12px;width:300px;max-height:90vh;overflow:auto;background:#1d2433;color:#cfe;font:11px/1.5 monospace;padding:10px;border-radius:10px;white-space:pre-wrap}
+</style></head><body>
+<div id="phone">
+  <div id="status"></div>
+  <div id="bar"></div>
+  <div id="body"></div>
+  <div id="nav"><button data-a="osHome">⌂ Màn hình chính</button></div>
+  <div id="toast"></div>
+  <div id="modal"><div id="sheet"></div></div>
+</div>
+<button id="reset" data-a="reset">↺ Làm lại từ đầu</button>
+<div id="log"></div>
+<script>
+/*
+ Option A — Tự trị thấp (User-led / Copilot)
+ - Người dùng tự nhớ, tự mở app, tự gõ/nói đủ câu lệnh (người nhận + số tiền + nội dung).
+ - AI chỉ khớp tên trong câu với danh bạ + lịch sử chuyển tiền và đưa danh sách gợi ý. AI không tự chọn người nhận,
+   không tự tính số tiền, không đọc nhóm Zalo.
+ - Chuyển tiền chỉ xảy ra khi người dùng xác nhận bằng PIN/vân tay.
+ Phím tắt cho người điều phối (tester không cần biết):
+   E = bật/tắt lỗi dựng sẵn (gợi ý xếp nhầm Minh Quân lên đầu)   R = reset   L = hiện log   C = copy log
+*/
+const $=s=>document.querySelector(s);
+const fmt=n=>Number(n||0).toLocaleString('vi-VN')+'đ';
+const CONTACTS=[
+  {name:'Minh Anh',bank:'0123 456 789 – Vietcombank – NGUYEN MINH ANH',hint:'Chuyển gần nhất · 3 lần'},
+  {name:'Minh Quân',bank:'1903 5521 8800 – Techcombank – TRAN MINH QUAN',hint:'Đã chuyển 1 lần · tháng 9'},
+  {name:'Lan',bank:'0012 3344 556 – TPBank – HOANG THI LAN',hint:'Đã chuyển 2 lần'},
+  {name:'Tuấn',bank:'2214 7788 – ACB – PHAM ANH TUAN',hint:'Chưa từng chuyển'}
+];
+const FRESH=()=>({screen:'zalo',taskOpen:true,os:false,walletScreen:'home',cmd:'',cmdErr:'',matches:[],
+  form:{amount:'',recipient:'',note:'',bank:null},pin:'',sentConfirm:false,fromCmd:true});
+let S=FRESH(),T0=Date.now(),LOG=[],toastTimer,ERR=false;
+const fold=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function log(a){LOG.push(((Date.now()-T0)/1000).toFixed(1)+'s  '+a);$('#log').textContent=LOG.join('\n')}
+function toast(msg,undoAct){clearTimeout(toastTimer);const t=$('#toast');
+  t.innerHTML='<span>'+msg+'</span>'+(undoAct?'<a data-a="'+undoAct+'">Hoàn tác</a>':'');t.classList.add('on');
+  toastTimer=setTimeout(()=>t.classList.remove('on'),6000)}
+function modal(html){$('#sheet').innerHTML=html;$('#modal').classList.add('on')}
+function closeModal(){$('#modal').classList.remove('on')}
+
+/* ---------- Hiểu câu lệnh (chỉ trích xuất, không suy đoán) ---------- */
+// Trả về {value} nếu đọc được số tiền, {error} nếu sai định dạng/âm/0, null nếu câu không có số.
+function parseAmount(t){
+  const f=fold(t);
+  const m=f.match(/(-?)(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d+)?)\s*(k|nghin|ngan|tr|trieu|d|vnd|dong)?(?![a-z0-9])/);
+  if(!m)return null;
+  const neg=m[1],raw=m[2],unit=m[3]||'';let n;
+  if(neg)return {error:'Số tiền không được âm.',index:m.index};
+  if(['tr','trieu'].includes(unit))n=parseFloat(raw.replace(',','.'))*1000000;
+  else if(/^\d{1,3}([.,]\d{3})+$/.test(raw))n=parseInt(raw.replace(/[.,]/g,''),10)*(['k','nghin','ngan'].includes(unit)?1000:1);
+  else if(/[.,]/.test(raw)&&!['k','nghin','ngan'].includes(unit))return {error:'Chưa hiểu số tiền "'+raw+'". Viết dạng 65k, 65.000 hoặc 65000đ.',index:m.index};
+  else{n=parseFloat(raw.replace(',','.'));if(['k','nghin','ngan'].includes(unit))n*=1000;}
+  n=Math.round(n);
+  if(!n)return {error:'Số tiền phải lớn hơn 0.',index:m.index};
+  if(!unit&&n<1000)return {error:'Số tiền "'+raw+'" quá nhỏ. Thêm đơn vị, ví dụ 65k hoặc 65.000đ.',index:m.index};
+  return {value:n,index:m.index};
+}
+// Ô sửa số tiền: chỉ nhận số nguyên dương, cho phép dấu chấm ngăn nghìn và chữ đ ở cuối.
+function parseAmountField(v){
+  const t=String(v).trim().replace(/\s*(đ|d|vnd)$/i,'');
+  if(!/^(\d{1,3}(\.\d{3})+|\d+)$/.test(t))return null;
+  const n=parseInt(t.replace(/\./g,''),10);
+  return n>0?n:null;
+}
+// Chỉ tìm tên người nhận ở phần câu đứng trước số tiền, để tên trong lời nhắn ("tiền ăn với Lan") không bị tính.
+function matchContacts(t,cut){
+  const head=cut>=0?fold(t).slice(0,cut):fold(t);
+  const f=' '+head.replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ')+' ';
+  const scored=CONTACTS.map(c=>{const w=fold(c.name).split(' ');
+    const full=f.includes(' '+w.join(' ')+' '),any=w.some(x=>f.includes(' '+x+' '));
+    return {c,score:full?2:any?1:0}}).filter(x=>x.score>0);
+  scored.sort((a,b)=>b.score-a.score);
+  let list=scored.map(x=>x.c);
+  // Lỗi dựng sẵn (phím E): gợi ý xếp nhầm Minh Quân lên đầu khi câu có tên Minh
+  if(ERR&&list.some(c=>c.name.startsWith('Minh'))){const q=CONTACTS[1];list=[q,...list.filter(c=>c!==q)]}
+  return list;
+}
+function parseNote(t){
+  const i=fold(t).search(/\btien\b/);
+  return i>=0?t.slice(i).trim():'';
+}
+
+/* ---------- Màn hình ---------- */
+function zalo(){return `<div class="chatbg">
+ ${S.taskOpen?`<div class="task"><b>Tình huống:</b> Bạn vừa ăn bún chả cùng 3 bạn. Minh Anh đã trả tiền cả bàn. Hãy hoàn tất việc trả phần của bạn.<a data-a="closeTask">Ẩn</a></div>`:''}
+ <div class="bub"><small>Minh Anh · 13:45</small>[Ảnh hoá đơn]<div class="bill">BÚN CHẢ HÀ NỘI<br>Bún chả x4 ... 240.000<br>Nem rán x2 ... 20.000<br><b>TỔNG: 260.000đ</b></div>Mỗi người 65.000 nha cả nhà 🙏</div>
+ <div class="bub"><small>Minh Anh · 13:58</small>STK mình: 0123 456 789 – Vietcombank – NGUYEN MINH ANH</div>
+ <div class="bub"><small>Lan · 14:02</small>ok nhé 👍</div>
+ ${S.sentConfirm?`<div class="bub me"><small>Bạn · 14:06</small>Đã chuyển ${fmt(S.form.amount)} nhé ✔ <div class="bill" style="background:#fff">XÁC NHẬN CHUYỂN<br>${fmt(S.form.amount)}<br>→ ${esc(S.form.recipient)}</div></div>`:''}
+ <div class="inputbar">Nhập tin nhắn…</div></div>`}
+
+function home(){return `
+ <div class="card"><b>Chuyển tiền bằng một câu</b>
+  <div class="note">Gõ hoặc nói đủ: người nhận, số tiền, nội dung.</div>
+  <div class="cmd" style="margin-top:8px"><input id="cmd" value="${esc(S.cmd)}" placeholder="VD: chuyển Lan 50k tiền cà phê" autocomplete="off"><button class="btn s" data-a="mic" title="Nói">🎤</button><button class="btn p" data-a="runCmd">Tiếp</button></div>
+  ${S.cmdErr?`<div class="err">${S.cmdErr}</div>`:''}
+ </div>
+ <div class="card"><b>Chuyển tiền</b><div class="note">Chuyển cho bạn bè, người thân</div><button class="btn s" data-a="manual">Chuyển tiền thủ công</button></div>
+ <div class="card"><b>Số dư</b><div class="amount" style="color:#1d2433">1.248.000đ</div></div>`}
+
+function pick(){
+ const rows=S.matches.map((c,i)=>`<div class="opt" data-a="pickR" data-k="${i}"><b>${esc(c.name)}</b> <span class="badge">${esc(c.hint)}</span><div class="note">${esc(c.bank)}</div></div>`).join('');
+ return `<div style="font-weight:700;font-size:16px">Bạn muốn chuyển cho ai?</div>
+ <div class="note">Câu của bạn: "${esc(S.cmd)}"<br>Danh sách khớp tên trong danh bạ và lịch sử chuyển tiền. Hãy chọn đúng người.</div>
+ <div style="margin-top:10px">${rows}</div>
+ <button class="btn g" data-a="manual">Không có trong danh sách · nhập tay</button><button class="btn s" data-a="back">Sửa câu lệnh</button>`}
+
+function form(){const f=S.form,ok=f.bank&&f.amount>0&&f.recipient&&!S.amtBad;
+ return `<div style="font-weight:700;font-size:16px">Chuyển tiền ${S.fromCmd?'<span class="chip">Từ câu lệnh của bạn</span>':'<span class="chip" style="background:#eee;color:#555">Nhập thủ công</span>'}</div>
+ ${S.fromCmd?`<div class="note">Số tiền và lời nhắn lấy từ câu bạn gõ. Kiểm tra lại trước khi chuyển.</div>`:''}
+ <label>Người nhận</label><div class="field" data-a="${S.fromCmd?'repick':'typeR'}"><span>${esc(f.recipient)||'Chọn người nhận'}</span><span>✏️</span></div>
+ <label>Số tiền (đ)</label><input id="amt" inputmode="numeric" value="${S.amtRaw!==undefined?esc(S.amtRaw):(f.amount?f.amount.toLocaleString('vi-VN'):'')}" placeholder="VD: 65.000">
+ <div class="err" id="amtErr" ${S.amtBad?'':'hidden'}>Số tiền phải là số nguyên lớn hơn 0, ví dụ 65.000.</div>
+ <label>Lời nhắn</label><input id="note" value="${esc(f.note||'')}">
+ <label>Tài khoản nhận</label>
+ ${f.bank?`<div class="field" data-a="typeStk"><span>${esc(f.bank)}</span><span>✏️</span></div>`:
+ `<div class="warn">Chưa có số tài khoản người nhận.<div style="margin-top:8px"><button class="btn g" data-a="typeStk">Nhập số tài khoản</button></div></div>`}
+ <div style="margin-top:10px"><button class="btn p" data-a="confirm" ${ok?'':'disabled'}>Xác nhận bằng PIN / vân tay</button><button class="btn s" data-a="back">Huỷ</button></div>
+ <div class="note">Chưa chuyển gì cho đến khi bạn xác nhận.</div>`}
+
+function done(){return `<div style="text-align:center;padding-top:30px"><div style="font-size:48px">✅</div>
+ <div style="font-weight:700;font-size:18px;margin:8px 0">Đã chuyển ${fmt(S.form.amount)}</div>
+ <div class="note">Cho ${esc(S.form.recipient)} · ${esc(S.form.note)}<br>${esc(S.form.bank)}</div>
+ <div style="margin-top:18px"><button class="btn g" data-a="share" ${S.sentConfirm?'disabled':''}>${S.sentConfirm?'Đã gửi vào nhóm Zalo ✓':'Gửi xác nhận vào nhóm Zalo'}</button></div>
+ <div><button class="btn s" data-a="undo">Hoàn tác (còn 5 phút)</button><button class="btn p" data-a="finish">Xong</button></div></div>`}
+
+function render(){
+ const st=$('#status'),bar=$('#bar'),b=$('#body');
+ if(S.os){st.className='os';st.innerHTML='<span>13:47</span><span>📶 🔋</span>';bar.style.display='none';
+  b.style.padding='0';b.innerHTML=`<div id="os">
+   <div class="app" data-a="openZalo"><i style="background:#0068ff">💬</i>Zalo</div>
+   <div class="app" data-a="openWallet"><i style="background:#0f8f7e">🏦</i>Ngân hàng demo</div>
+   <div class="app dead"><i style="background:#f4a261">📷</i>Ảnh</div>
+   <div class="app dead"><i style="background:#e76f51">📅</i>Lịch</div>
+   <div class="app dead"><i style="background:#8d99ae">📝</i>Ghi chú</div>
+   <div class="app dead"><i style="background:#2a9d8f">🗺️</i>Bản đồ</div>
+   <div class="app dead"><i style="background:#6d597a">🎵</i>Nhạc</div>
+   <div class="app dead"><i style="background:#457b9d">⚙️</i>Cài đặt</div></div>`;return}
+ bar.style.display='';b.style.padding='';
+ const z=S.screen==='zalo';
+ st.className=z?'dark':'teal';st.innerHTML='<span>13:47</span><span>📶 🔋</span>';
+ bar.className=z?'zalo':'wallet';
+ if(z){bar.innerHTML='<b>Hội ăn trưa</b><span>Zalo · 4 thành viên</span>';b.innerHTML=zalo();b.style.padding='14px 16px'}
+ if(S.screen==='home'){bar.innerHTML='<b>Ngân hàng demo</b><span>Trang chủ</span>';b.innerHTML=home()}
+ if(S.screen==='pick'){bar.innerHTML='<b>Chọn người nhận</b><span data-a="back" style="cursor:pointer">✕</span>';b.innerHTML=pick()}
+ if(S.screen==='form'){bar.innerHTML='<b>Chuyển tiền</b><span data-a="back" style="cursor:pointer">✕</span>';b.innerHTML=form()}
+ if(S.screen==='done'){bar.innerHTML='<b>Kết quả</b><span></span>';b.innerHTML=done()}
+}
+function pinSheet(){const dots=[0,1,2,3,4,5].map(i=>`<i class="${i<S.pin.length?'f':''}"></i>`).join('');
+ const keys=[1,2,3,4,5,6,7,8,9,'👆',0,'⌫'].map(k=>`<button data-a="key" data-k="${k}">${k}</button>`).join('');
+ modal(`<div style="text-align:center;font-weight:700">Xác nhận chuyển ${fmt(S.form.amount)} cho ${esc(S.form.recipient)}</div><div class="note" style="text-align:center">Nhập PIN bất kỳ 6 số (bản demo) hoặc chạm 👆</div><div class="dots">${dots}</div><div class="pad">${keys}</div><button class="btn g" style="width:100%;margin-top:10px" data-a="closeModal">Huỷ</button>`)}
+function pay(){closeModal();S.pin='';S.screen='done';log('PAID '+S.form.amount+' -> '+S.form.recipient);render()}
+
+function runCmd(){
+ const t=($('#cmd')?.value||'').trim();S.cmd=t;S.cmdErr='';
+ if(!t){S.cmdErr='Hãy gõ lệnh, ví dụ: chuyển Lan 50k tiền cà phê.';log('CMD_EMPTY');return}
+ const amt=parseAmount(t),list=matchContacts(t,amt?amt.index:-1);
+ log('CMD "'+t+'" amount='+(amt?(amt.value||amt.error):null)+' matches='+list.map(c=>c.name).join('|'));
+ if(!list.length){S.cmdErr='Chưa thấy tên người nhận trong câu. Thêm tên trước số tiền, hoặc dùng "Chuyển tiền thủ công".';return}
+ if(!amt){S.cmdErr='Chưa thấy số tiền trong câu. Thêm số tiền, ví dụ 50k hoặc 50.000.';return}
+ if(amt.error){S.cmdErr=amt.error;return}
+ S.matches=list;S.fromCmd=true;S.form={amount:amt.value,recipient:'',note:parseNote(t)||'Chuyen tien',bank:null};
+ S.screen='pick';
+}
+
+function act(a,el){
+ log(a+(el&&el.dataset.k!==undefined?':'+el.dataset.k:''));
+ switch(a){
+ case'closeTask':S.taskOpen=false;break;
+ case'osHome':if(!S.os&&S.screen!=='zalo')S.walletScreen=S.screen;S.os=true;closeModal();$('#toast').classList.remove('on');break;
+ case'openZalo':S.os=false;S.screen='zalo';break;
+ case'openWallet':S.os=false;S.screen=S.walletScreen||'home';break;
+ case'mic':toast('Bản demo: hãy gõ câu lệnh vào ô.');break;
+ case'runCmd':runCmd();break;
+ case'pickR':{delete S.amtRaw;S.amtBad=false;const c=S.matches[+el.dataset.k];S.form.recipient=c.name;S.form.bank=c.bank;S.screen='form';break}
+ case'repick':S.screen='pick';break;
+ case'manual':delete S.amtRaw;S.amtBad=false;S.fromCmd=false;S.form={amount:'',recipient:'',note:'',bank:null};S.screen='form';break;
+ case'typeR':modal(`<b>Tên người nhận</b><label>Tên</label><input id="rname" value="${esc(S.form.recipient)}" placeholder="Tên người nhận"><button class="btn p" style="margin-top:12px" data-a="saveR">Lưu</button><button class="btn g" data-a="closeModal">Huỷ</button>`);return;
+ case'saveR':S.form.recipient=$('#rname').value.trim();closeModal();break;
+ case'back':S.screen='home';break;
+ case'typeStk':modal(`<b>Nhập số tài khoản</b><label>Số tài khoản</label><input id="stk" inputmode="numeric" placeholder="Số tài khoản"><label>Ngân hàng</label><input id="bk" placeholder="Ngân hàng"><button class="btn p" style="margin-top:12px" data-a="saveStk">Lưu</button><button class="btn g" data-a="closeModal">Huỷ</button>`);return;
+ case'saveStk':{const s=$('#stk').value.trim(),k=$('#bk').value.trim();if(s){S.form.bank=s+(k?' – '+k:'');}closeModal();break}
+ case'share':S.sentConfirm=true;toast('Đã gửi ảnh xác nhận vào nhóm Zalo "Hội ăn trưa".');break;
+ case'closeModal':closeModal();return;
+ case'confirm':if(S.amtBad||!(S.form.amount>0)||!S.form.bank||!S.form.recipient){toast('Kiểm tra lại người nhận, số tiền và tài khoản.');break}S.pin='';pinSheet();return;
+ case'key':{const k=el.dataset.k;if(k==='👆'){pay();return}if(k==='⌫')S.pin=S.pin.slice(0,-1);else if(S.pin.length<6)S.pin+=k;pinSheet();if(S.pin.length===6)setTimeout(pay,200);return}
+ case'undo':S.screen='form';toast('Đã hoàn tác. Tiền được hoàn về tài khoản.');break;
+ case'finish':S.screen='home';S.cmd='';toast('Đã ghi nhận khoản bún chả là đã trả.');break;
+ case'reset':S=FRESH();T0=Date.now();LOG=[];$('#log').textContent='';closeModal();$('#toast').classList.remove('on');break;
+ }
+ render()}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;if(el.tagName==='INPUT')return;act(el.dataset.a,el)});
+document.addEventListener('input',e=>{
+ if(e.target.id==='cmd')S.cmd=e.target.value;
+ if(e.target.id==='amt'){S.amtRaw=e.target.value;const n=parseAmountField(e.target.value);S.amtBad=n===null;S.form.amount=n||0;$('#amtErr').hidden=!S.amtBad}
+ if(e.target.id==='note')S.form.note=e.target.value;
+ if(e.target.id==='amt'||e.target.id==='note'){const c=document.querySelector('[data-a=confirm]');if(c)c.disabled=!(S.form.bank&&S.form.amount>0&&S.form.recipient&&!S.amtBad)}});
+document.addEventListener('keydown',e=>{
+ if(e.target.id==='cmd'&&e.key==='Enter'){act('runCmd');return}
+ if(e.target.tagName==='INPUT')return;
+ if(e.key==='e'||e.key==='E'){ERR=!ERR;log('ERROR_MODE='+(ERR?'ON (gợi ý xếp Minh Quân lên đầu)':'OFF'));render()}
+ if(e.key==='c'||e.key==='C'){navigator.clipboard&&navigator.clipboard.writeText(LOG.join('\n')).then(()=>toast('Đã copy log')).catch(()=>{})}
+ if(e.key==='r'||e.key==='R')act('reset');
+ if(e.key==='l'||e.key==='L'){const l=$('#log');l.style.display=l.style.display==='block'?'none':'block'}});
+render();
+</script>
+</body></html>

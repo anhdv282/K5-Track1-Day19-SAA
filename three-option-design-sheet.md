@@ -1,18 +1,20 @@
 # Three-Option Design Sheet — Nhóm SAA
 
 ## 1. Hypothesis Problem
-Khi đi ăn/đi chơi nhóm và có một người trả hộ trước, người được trả hộ gặp khó khi hoàn lại đúng phần của mình sớm bởi vì thông tin chia tiền (bill, số tiền, QR hoặc số tài khoản) được người trả hộ gửi muộn, sau khi buổi đi đã qua, dẫn đến trả chậm từ vài tiếng đến 2–3 hôm và người trả hộ phải giục.
+**Phương án chọn: Phương án 2 — User là thành viên nhóm (người phải thanh toán lại phần chia).**
+
+Khi tham gia chi tiêu chung và nhận bảng chia tiền muộn, người thanh toán gặp khó khi ghi nhớ và hoàn tất thanh toán đúng thời điểm bởi vì thông tin chia tiền được gửi chậm sau khi trải nghiệm đã qua nên dễ trôi qua hoặc bị lãng quên, dẫn đến tình trạng thanh toán chậm hoặc bỏ sót khoản cần trả, khiến người đứng ra chia tiền không nhận đủ tiền.
 
 | Thành tố | Nội dung |
 |---|---|
-| Situation | Đi ăn/đi chơi nhóm, một người trả hộ, thông tin chia tiền gửi muộn |
-| User | Người được trả hộ (người phải hoàn lại tiền) |
-| Job | Hoàn lại đúng phần của mình sớm |
-| Barrier | Bill, số tiền, QR/số tài khoản đến muộn sau buổi đi |
-| Consequence | Trả chậm vài tiếng đến 2–3 hôm, người trả hộ phải giục |
+| Situation | Tham gia chi tiêu chung và nhận bảng chia tiền muộn |
+| User | Người thanh toán — thành viên nhóm phải trả lại phần chia |
+| Job | Ghi nhớ và hoàn tất thanh toán đúng thời điểm |
+| Barrier | Thông tin chia tiền gửi chậm sau khi trải nghiệm đã qua → dễ trôi qua / bị lãng quên |
+| Consequence | Thanh toán chậm hoặc bỏ sót khoản cần trả → người đứng ra chia tiền không nhận đủ tiền |
 
 - Bằng chứng ngày 17: Insight "chỗ chậm phụ thuộc vào người trả hộ, không phải trí nhớ hay thao tác của người chuyển" (3/3 PV). P01: *"Chắc phải sau đấy phải hai ba hôm đấy."* P03: *"Tầm 2 tiếng sau thì bạn ấy gửi hóa đơn vào nhóm Zalo."* P02: *"cứ việc đợi rồi nó báo tiền cho mình chuyển thôi."*
-- Ẩn số then chốt: Ngày 17 chỉ thấy *chờ muộn*, chưa thấy *quên* (0/3 kể sai sót hay người chia thiếu tiền). Khi thông tin đã đến, điều gì khiến người dùng trả ngay hay để lại: QR kèm số tiền, lời nhắc, hay nhập lệnh nhanh?
+- Ẩn số then chốt: Ngày 17 chỉ thấy *chờ muộn* (đã có bằng chứng), chưa thấy *quên* (0/3 kể sai sót hay người chia thiếu tiền). Vế "lãng quên → bỏ sót → người chia không nhận đủ" là giả định cần test ngày 19: khi bảng chia tiền đến muộn, người dùng có để trôi không, và điều gì giúp họ trả đúng lúc: QR kèm số tiền, lời nhắc, hay nhập lệnh nhanh?
 - Solution gốc (Case 3, ô "Nói hoặc gõ"): giữ trong phạm vi ví/app chuyển tiền, dùng làm một cơ chế trong 3 option.
 
 ## 2. Solution Parking Lot (ý tưởng từ ngày 17)
@@ -29,42 +31,46 @@ Nguyên lý rút ra từ Teardown (nếu có): ………
 ### 3.1 Invariants (70% — giữ nguyên cho A/B/C)
 | Thành phần | Quyết định chung |
 |---|---|
-| Target User | ……… |
-| Situation | ……… |
-| Task | ……… |
-| Desired Outcome | ……… |
-| Content / Data Fixture | ……… |
+| Target User | Thành viên nhóm phải hoàn trả phần chia cho người trả hộ |
+| Situation | 2 ngày sau bữa ăn nhóm 6 người. Người trả hộ (Minh) vừa gửi ảnh hoá đơn vào nhóm Zalo nhưng chưa gửi số tài khoản/QR và chưa chia tiền từng người |
+| Task | Hoàn tất trả đúng phần của mình cho người trả hộ |
+| Desired Outcome | Đã chuyển đúng số tiền, đúng người nhận, có màn xác nhận giao dịch thành công |
+| Content / Data Fixture | Hoá đơn 6 người, nhiều món, tổng 1.200.000đ, Minh trả hộ. Phần đúng của tester: 210.000đ (gồm 1 món chia chung). Danh bạ có 2 người tên "Minh" (Trần Đức Minh, Nguyễn Minh); lịch sử: đã chuyển cho Trần Đức Minh 3 lần, gần nhất 12/11 |
+| Canned AI output (dùng chung) | AI tính nhầm một món: tính trọn món chia chung vào phần tester → đề xuất 245.000đ thay vì 210.000đ. Người nhận đề xuất đúng là Trần Đức Minh. Dùng để xem tester có kiểm tra số tiền và sửa được không |
+| Bước chuyển tiền | Cả 3 option: chỉ chuyển khi người dùng xác nhận bằng PIN/vân tay (AI không bao giờ tự chuyển) |
 
 ### 3.2 Variables (30% — khác biệt A/B/C)
-| Tiêu chí | Option A | Option B | Option C |
+Khung chung cho cả 3 option (cơ chế chuyển tiền bằng một câu): AI dùng câu lệnh, danh bạ và lịch sử chuyển tiền để (1) nhận ra người nhận, (2) điền số tiền và lời nhắn, (3) hiện màn xác nhận đã điền sẵn, (4) chỉ chuyển khi người dùng xác nhận bằng PIN/vân tay. Ba option chỉ khác nhau ở **ai khởi động** và **AI tự điền tới đâu**.
+
+| Tiêu chí | Option A — Thấp (User-led / Copilot) | Option B — Trung bình (Co-creation) | Option C — Cao (AI-initiated with review) |
 |---|---|---|---|
-| Solution Mechanism | ……… | ……… | ……… |
-| User Action | ……… | ……… | ……… |
-| AI Action | ……… | ……… | ……… |
-| Trigger | ……… | ……… | ……… |
-| Primary Trade-off | ……… | ……… | ……… |
+| Solution Mechanism | Người dùng gõ/nói đủ câu lệnh; AI chỉ gợi ý người nhận khớp nhất từ danh bạ + lịch sử chuyển tiền | Người dùng nói câu ngắn ("trả Minh tiền lẩu hôm qua"); AI tìm người nhận, đọc bill trong nhóm chat để tính phần của mình, soạn lời nhắn | AI tự phát hiện khoản cần trả (bill/tin chia tiền trong nhóm chat), tự nhận ra người nhận, tính phần tiền và đề xuất trả luôn |
+| User Action | Gõ/nói "chuyển Minh 210k tiền lẩu" → chọn đúng người nhận trong danh sách gợi ý → kiểm tra → PIN | Nói câu ngắn → xem màn xác nhận điền sẵn → sửa người nhận/số tiền/lời nhắn nếu sai → PIN | Nhận thông báo → mở màn xác nhận điền sẵn → duyệt bằng PIN, hoặc từ chối / để sau |
+| AI Action | Khớp tên trong câu với danh bạ + lịch sử, đưa danh sách ứng viên; không tự chọn, không tự điền số tiền | Chọn người nhận khả năng cao nhất (kèm bằng chứng: "đã chuyển 3 lần, gần nhất 12/11"), tính số tiền từ bill, soạn lời nhắn, điền sẵn toàn bộ | Theo dõi nhóm chat, phát hiện khoản nợ, điền sẵn toàn bộ, chọn thời điểm nhắc và gửi đề xuất trả |
+| Trigger | Người dùng tự mở app và gõ lệnh (phải tự nhớ và tự biết số tiền) | Người dùng mở app và nói câu ngắn (phải tự nhớ, không cần biết số tiền/STK) | Bill hoặc tin chia tiền xuất hiện trong nhóm chat — không cần người dùng nhớ |
+| Primary Trade-off | Kiểm soát cao, AI ít sai; nhưng chậm, người dùng vẫn phải nhớ và biết số tiền | Cân bằng nhanh/kiểm soát; rủi ro AI chọn nhầm người trùng tên hoặc đọc sai bill, người dùng phải kiểm tra kỹ | Nhanh nhất, giải quyết cả vế "quên"; đổi lại AI phải đọc nhóm chat (quyền riêng tư), có thể báo nhầm khoản nợ, người dùng thấy bị "đòi" |
 
-## 4. Distance Check (không nhắc màu sắc / layout / câu chữ)
-- Option A khác Option B ở chỗ: ………
-- Option B khác Option C ở chỗ: ………
-- Option A khác Option C ở chỗ: ………
+## 4. Distance Check
+- Option A khác Option B ở chỗ: ở A người dùng phải tự cung cấp người nhận và số tiền, AI chỉ gợi ý người nhận khớp; ở B AI tự suy ra người nhận và số tiền từ hoá đơn, người dùng chỉ kiểm tra và sửa.
+- Option B khác Option C ở chỗ: B chỉ bắt đầu khi người dùng tự nhớ và mở app; C do AI khởi động khi phát hiện khoản nợ trong nhóm chat, người dùng không cần nhớ.
+- Option A khác Option C ở chỗ: ở A AI không quyết định gì; ở C AI quyết định khoản nợ, người nhận, số tiền và thời điểm đề xuất, người dùng chỉ duyệt hoặc từ chối.
 
-Vị trí trên phổ tự trị: A = ……… · B = ……… · C = ………
+Vị trí trên phổ tự trị: A = Thấp (User-led / Copilot) · B = Trung bình (Co-creation) · C = Cao (AI-initiated with review)
 
 ## 5. Human–AI Decision Table
 | Trụ cột | Option A | Option B | Option C |
 |---|---|---|---|
-| 1. Expectation | ……… | ……… | ……… |
-| 2. Role & Agency (Act / Ask / Don't Act, vì sao) | ……… | ……… | ……… |
-| 3. Evidence & Uncertainty | ……… | ……… | ……… |
-| 4. Control & Recovery (Edit / Undo / Stop / Fallback) | ……… | ……… | ……… |
+| 1. Expectation | Người dùng tự nhớ khoản cần trả, tự tính số tiền và gõ đủ lệnh. App chỉ giúp tìm đúng người nhận và tài khoản, không tự tính hay tự trả | ……… | ……… |
+| 2. Role & Agency (Act / Ask / Don't Act, vì sao) | Act: tách số tiền/lời nhắn từ câu lệnh và khớp tên với danh bạ + lịch sử (rủi ro thấp, người dùng thấy ngay). Ask: luôn bắt người dùng bấm chọn người nhận, kể cả khi chỉ một người khớp; chuyển tiền chỉ sau PIN/vân tay. Don't Act: không đọc nhóm Zalo, không tự tính số tiền, không nhắc | ……… | ……… |
+| 3. Evidence & Uncertainty | Mỗi gợi ý người nhận hiện tên, ngân hàng, số tài khoản và lịch sử ("Chuyển gần nhất · 3 lần", "Đã chuyển 1 lần · tháng 9"). Màn kiểm tra nói rõ số tiền và lời nhắn lấy từ câu người dùng gõ. Không có điểm tin cậy vì AI không tự chọn | ……… | ……… |
+| 4. Control & Recovery (Edit / Undo / Stop / Fallback) | Edit: sửa câu lệnh, đổi người nhận, sửa số tiền/lời nhắn/số tài khoản (số âm, 0, sai định dạng bị chặn). Stop: Huỷ ở màn kiểm tra, Huỷ ở bàn phím PIN. Undo: "Hoàn tác (còn 5 phút)" sau khi chuyển. Fallback: "Chuyển tiền thủ công" / "Không có trong danh sách · nhập tay" | ……… | ……… |
 
 ### Chi tiết bổ sung
 | | Option A | Option B | Option C |
 |---|---|---|---|
-| Cost of Failure | ……… | ……… | ……… |
-| Preview / Edit / Reject / Stop / Undo có sẵn | ……… | ……… | ……… |
-| Reset Path | ……… | ……… | ……… |
+| Cost of Failure | Chuyển nhầm người trùng tên (Minh Anh/Minh Quân) hoặc sai số tiền do người dùng tự tính sai | ……… | ……… |
+| Preview / Edit / Reject / Stop / Undo có sẵn | Preview (màn kiểm tra) · Edit (mọi trường) · Reject (bỏ qua gợi ý, nhập tay) · Stop (Huỷ trước PIN) · Undo (5 phút sau khi chuyển) | ……… | ……… |
+| Reset Path | Nút "↺ Làm lại từ đầu" dưới khung điện thoại (phím R cho người điều phối) đưa về màn Zalo ban đầu, xoá câu lệnh và form | ……… | ……… |
 
 ### Feedback & Data Check (nếu có học/ghi nhớ)
 - Tác động của Like/Dislike: ………
