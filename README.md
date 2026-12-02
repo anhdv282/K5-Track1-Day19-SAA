@@ -5,18 +5,23 @@
 
 ## 1. Case của nhóm
 
-- **Case nghiên cứu (giữ từ ngày 17):** ………
-- **Người dùng mục tiêu:** ………
+- **Case nghiên cứu (giữ từ ngày 17):** Chia tiền và hoàn trả trong chi tiêu chung của nhóm
+- **Người dùng mục tiêu:** Thành viên nhóm phải thanh toán lại phần chia của mình
 - **Tóm tắt bối cảnh:** ………
 
 ## 2. Hypothesis Problem
 
 > Khi **[Situation]**, **[User]** gặp khó khi **[Job]** bởi vì **[Barrier]**, dẫn đến **[Consequence]**.
 
-- **Hypothesis Problem của nhóm:** Khi ………, ……… gặp khó khi ……… bởi vì ………, dẫn đến ………
-- **Bằng chứng từ ngày 17 (trích Insight Summary):** ………
-- **Insight làm điểm tựa:** ………
-- **Ẩn số then chốt chưa được chứng minh:** ………
+- **Hypothesis Problem của nhóm:** Khi tham gia chi tiêu chung và nhận bảng chia tiền muộn, người thanh toán gặp khó khi ghi nhớ và hoàn tất thanh toán đúng thời điểm bởi vì thông tin chia tiền được gửi chậm sau khi trải nghiệm đã qua nên dễ trôi qua hoặc bị lãng quên, dẫn đến tình trạng thanh toán chậm hoặc bỏ sót khoản cần trả, khiến người đứng ra chia tiền không nhận đủ tiền.
+  - **Situation:** tham gia chi tiêu chung và nhận bảng chia tiền muộn
+  - **User:** thành viên nhóm phải thanh toán lại phần chia
+  - **Job:** ghi nhớ và hoàn tất thanh toán đúng thời điểm
+  - **Barrier:** thông tin chia tiền gửi chậm, sau khi trải nghiệm đã qua nên dễ bị lãng quên
+  - **Consequence:** thanh toán chậm hoặc bỏ sót; người chia tiền không nhận đủ tiền
+- **Bằng chứng từ ngày 17 (trích Insight Summary):** [NHÓM TỰ DÁN: 1–2 câu/insight thật từ Insight Summary ngày 17]
+- **Insight làm điểm tựa:** [NHÓM TỰ ĐIỀN: insight nào trong 3 insight]
+- **Ẩn số then chốt chưa được chứng minh:** Người dùng trả muộn là do **quên/thiếu nhắc đúng lúc**, hay do **không có cách trả nhanh** hoặc **không tin số tiền được chia**? (Nhắc đúng lúc có thực sự làm họ trả sớm hơn không?)
 
 ## 3. Three Solution Options
 

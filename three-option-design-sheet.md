@@ -1,9 +1,18 @@
 # Three-Option Design Sheet — Nhóm SAA
 
 ## 1. Hypothesis Problem
-Khi ………, ……… gặp khó khi ……… bởi vì ………, dẫn đến ………
-- Bằng chứng ngày 17: ………
-- Ẩn số then chốt: ………
+Khi tham gia chi tiêu chung và nhận bảng chia tiền muộn, người thanh toán gặp khó khi ghi nhớ và hoàn tất thanh toán đúng thời điểm bởi vì thông tin chia tiền được gửi chậm sau khi trải nghiệm đã qua nên dễ trôi qua hoặc bị lãng quên, dẫn đến tình trạng thanh toán chậm hoặc bỏ sót khoản cần trả, khiến người đứng ra chia tiền không nhận đủ tiền.
+
+| Thành tố | Nội dung |
+|---|---|
+| Situation | Tham gia chi tiêu chung, nhận bảng chia tiền muộn |
+| User | Thành viên nhóm phải thanh toán lại phần chia |
+| Job | Ghi nhớ và hoàn tất thanh toán đúng thời điểm |
+| Barrier | Thông tin chia gửi chậm, trải nghiệm đã qua nên dễ quên |
+| Consequence | Trả chậm/sót; người chia tiền không nhận đủ |
+
+- Bằng chứng ngày 17: [NHÓM TỰ DÁN trích dẫn thật từ Insight Summary]
+- Ẩn số then chốt: Người dùng trả muộn là do quên/thiếu nhắc đúng lúc, hay do không có cách trả nhanh hoặc không tin số tiền được chia?
 
 ## 2. Solution Parking Lot (ý tưởng từ ngày 17)
 | # | Ý tưởng | Cơ chế | Chọn làm option? |
