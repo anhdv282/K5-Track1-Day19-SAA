@@ -78,9 +78,15 @@ Vị trí trên phổ tự trị: A = Thấp (User-led / Copilot) · B = Trung b
 
 ## 6. Prototype Annotation (chỉ dành cho người điều phối)
 ### Option A
-- Kỳ vọng tester sẽ: ………
-- Watch for: ………
-- Do not explain: ………
+- Kỳ vọng tester sẽ: đọc tin nhắn Zalo để lấy số tiền (65.000đ) và người nhận, chuyển sang app ngân hàng, gõ một câu kiểu "chuyển Minh Anh 65k tiền bún chả", chọn đúng Minh Anh trong danh sách gợi ý, kiểm tra màn xác nhận rồi xác nhận bằng PIN hoặc vân tay.
+- Watch for:
+  - Bước đầu tiên: tester mở Zalo xem bill trước hay vào thẳng app ngân hàng; mất bao lâu để tìm ra ô "Chuyển tiền bằng một câu".
+  - Câu lệnh tester tự gõ (ghi nguyên văn): có đủ tên, số tiền, nội dung không; khi bị báo lỗi có tự sửa được không.
+  - Khi danh sách có cả Minh Anh và Minh Quân: tester có đọc ngân hàng, số tài khoản, lịch sử chuyển để chọn không, hay bấm dòng đầu tiên. Nửa sau phiên, người điều phối bấm phím E (Minh Quân bị xếp lên đầu) để xem tester có bắt được không.
+  - Tester có đối chiếu số tài khoản trên màn xác nhận với tin nhắn STK lúc 13:58 không.
+  - Tester có dùng Huỷ, đổi người nhận, Hoàn tác hoặc "Chuyển tiền thủ công" không, và dùng ở bước nào.
+  - Tester có bấm "Gửi xác nhận vào nhóm Zalo" sau khi chuyển không.
+- Do not explain: AI chỉ gợi ý người nhận chứ không tự chọn; số tiền phải tự gõ; nút 🎤 chỉ là mô phỏng; các phím tắt E/R/L/C của người điều phối; đáp án đúng là 65.000đ cho Minh Anh.
 
 ### Option B
 - Kỳ vọng tester sẽ: ………
