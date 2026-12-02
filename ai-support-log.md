@@ -5,7 +5,7 @@
 | # | Người dùng | Công cụ AI | Mục đích sử dụng | Kết quả AI tạo ra | Phần nhóm tự chỉnh sửa / bác bỏ |
 |---|---|---|---|---|---|
 | 1 | Đặng Việt Anh | ……… | ……… | ……… | ……… |
-| 2 | Vũ Đức Anh | ……… | ……… | ……… | ……… |
+| 2 | Vũ Đức Anh | ChatGPT (Private Site) | Dựng prototype HTML tương tác (Khớp Nhóm) và xuất bản link test online | [Option B](prototype/prototype-B/index.html) gồm 5 màn hình từ link cá nhân, khớp phần ăn, QR điền sẵn đến xác nhận đã trả và tiến độ nhóm. Bản test tại https://chia-tien-khop-nhom.optimisticglade17.chatgpt.site | Loại bỏ phương án Bill Nhanh và chọn Khớp Nhóm để tập trung vào người thanh toán lại phần chia |
 | 3 | Nguyễn Văn Ngọc Sơn | ……… | ……… | ……… | ……… |
 | 4 | ……… | ……… | ……… | ……… | ……… |
 

@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101b35" />
+  <title>Ví SAA · Khớp Nhóm — Hoàn tiền sớm khi bill đến muộn</title>
+  <style>
+    :root{
+      --navy:#101b35;--navy2:#182746;--mint:#66e2b8;--lime:#d7ff70;--sky:#8ad6ff;
+      --white:#f7f9fc;--muted:#9ca9be;--line:rgba(255,255,255,.12);--danger:#ffb884;
+      --shadow:0 22px 70px rgba(8,16,36,.35);
+    }
+    *{box-sizing:border-box}
+    html{background:#dfe5ee}
+    body{
+      margin:0;min-height:100vh;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--white);
+      background:radial-gradient(circle at 10% 12%,#a5f1d5 0 8%,transparent 24%),radial-gradient(circle at 90% 90%,#9bc9ff 0 10%,transparent 27%),#e8edf4;
+      display:grid;place-items:center;padding:24px;
+    }
+    button,input{font:inherit}
+    .phone{
+      width:min(100%,420px);height:min(860px,calc(100vh - 48px));min-height:680px;border-radius:38px;
+      background:var(--navy);box-shadow:var(--shadow),0 0 0 8px rgba(255,255,255,.75);overflow:hidden;position:relative;
+    }
+    .statusbar{height:30px;padding:10px 22px 0;display:flex;justify-content:space-between;font-size:12px;font-weight:800}
+    .top{height:64px;display:flex;align-items:center;padding:8px 18px;justify-content:space-between;border-bottom:1px solid var(--line);gap:8px}
+    .brand{font-size:18px;font-weight:900;letter-spacing:-.5px}
+    .brand i{font-style:normal;color:var(--mint)}
+    .top-actions{display:flex;align-items:center;gap:6px}
+    .round-btn{width:38px;height:38px;background:rgba(255,255,255,.08);border:0;border-radius:50%;color:white;font-size:18px;cursor:pointer}
+    .reset-btn{
+      height:34px;padding:0 12px;border-radius:99px;border:1px solid var(--line);
+      background:rgba(255,255,255,.08);color:var(--white);font-size:12px;font-weight:800;cursor:pointer;
+    }
+    .reset-btn:hover{background:rgba(255,255,255,.15)}
+    .back{visibility:hidden}
+    .screen{display:none;height:calc(100% - 94px);overflow:auto;padding:20px 20px 135px}
+    .screen.active{display:block;animation:in .25s ease both}
+    @keyframes in{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+    .eyebrow{font-size:12px;color:var(--mint);font-weight:900;text-transform:uppercase;letter-spacing:1.2px}
+    h1{font-size:28px;line-height:1.12;letter-spacing:-.8px;margin:8px 0 10px}
+    h2{font-size:23px;letter-spacing:-.5px;margin:8px 0}
+    .sub{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 16px}
+    .delay-pill{
+      display:inline-flex;align-items:center;gap:6px;background:rgba(255,184,132,.14);color:var(--danger);
+      border:1px solid rgba(255,184,132,.28);border-radius:99px;padding:5px 11px;font-size:12px;font-weight:800;margin-bottom:10px;
+    }
+    .invite{background:linear-gradient(145deg,#203354,#15243f);border:1px solid rgba(255,255,255,.11);border-radius:26px;padding:18px;position:relative;overflow:hidden}
+    .avatars{display:flex;margin-bottom:14px}
+    .face{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--navy);font-size:12px;font-weight:900;border:3px solid var(--navy2);margin-right:-8px;background:var(--sky)}
+    .face:nth-child(2){background:var(--lime)}.face:nth-child(3){background:#ffc0d9}.face:nth-child(4){background:#cbbdff}
+    .invite small{color:var(--muted)}
+    .who{display:flex;align-items:center;gap:10px;margin:14px 0 4px;padding:11px;border-radius:16px;background:rgba(255,255,255,.06)}
+    .who .face{margin:0;border:0;width:36px;height:36px}
+    .who span{font-size:12px;color:var(--muted)}
+    .who b{display:block;color:white;font-size:15px}
+    .cmd-box{
+      margin-top:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:12px;
+    }
+    .cmd-label{font-size:12px;color:var(--sky);font-weight:800;margin-bottom:8px;display:flex;justify-content:space-between}
+    .cmd-row{display:flex;gap:8px}
+    .cmd-row input{
+      flex:1;min-width:0;background:rgba(16,27,53,.85);border:1px solid var(--line);border-radius:12px;
+      color:white;padding:10px 12px;font-size:13px;outline:none;
+    }
+    .cmd-row input:focus{border-color:var(--mint)}
+    .cmd-go{
+      padding:0 14px;border-radius:12px;border:0;background:var(--sky);color:var(--navy);font-weight:900;font-size:13px;cursor:pointer;
+    }
+    .primary,.secondary,.ghost{width:100%;min-height:50px;border:0;border-radius:16px;font-weight:900;cursor:pointer;transition:.16s}
+    .primary{background:var(--mint);color:#09251d;box-shadow:0 10px 28px rgba(102,226,184,.15)}
+    .secondary{background:rgba(255,255,255,.08);color:white;border:1px solid var(--line)}
+    .ghost{background:transparent;color:var(--muted);min-height:40px;font-size:13px}
+    .primary:active,.secondary:active{transform:scale(.98)}
+    .btn-row{display:flex;gap:8px;margin-top:10px}
+    .btn-row > *{flex:1}
+    .amount-card{background:var(--white);color:var(--navy);border-radius:24px;padding:18px;margin:14px 0}
+    .amount-card small{color:#6a7384}
+    .amount-big{font-size:38px;letter-spacing:-1.5px;font-weight:900;margin:4px 0}
+    .matched{display:inline-flex;align-items:center;gap:6px;background:#d8f8e9;color:#116a4d;border-radius:99px;padding:5px 10px;font-size:12px;font-weight:900}
+    .line-items{margin-top:14px;border-top:1px solid #e3e7ed;padding-top:8px}
+    .line{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:14px;gap:8px}
+    .line label{display:flex;align-items:center;gap:8px;color:#414b5c;cursor:pointer;flex:1}
+    .line.excluded label{text-decoration:line-through;color:#9aa3b2}
+    .line.total{border-top:1px dashed #cbd1da;margin-top:4px;padding-top:12px;font-weight:900;color:var(--navy)}
+    .qr-wrap{background:white;border-radius:26px;padding:18px;text-align:center;color:var(--navy);margin:14px 0}
+    .qr{
+      width:160px;height:160px;margin:0 auto 12px;background-color:white;
+      background-image:repeating-linear-gradient(45deg,#101b35 0 8px,transparent 8px 16px),repeating-linear-gradient(-45deg,rgba(16,27,53,.9) 0 6px,transparent 6px 14px);
+      border:12px solid white;box-shadow:inset 0 0 0 5px white;position:relative;
+    }
+    .qr-tag{position:absolute;inset:50px 32px;background:white;border-radius:10px;display:grid;place-items:center;font-size:16px;font-weight:900;color:var(--navy)}
+    .qr-wrap b{font-size:22px}
+    .qr-wrap p{font-size:12px;color:#6f788a;margin:5px 0}
+    .bank{display:flex;justify-content:space-between;padding:10px 4px 0;border-top:1px solid #e4e7eb;margin-top:12px;font-size:12px}
+    .bank span{color:#788292}
+    .success{text-align:center;padding-top:24px}
+    .ring{width:96px;height:96px;border-radius:50%;border:10px solid rgba(102,226,184,.14);margin:0 auto 18px;display:grid;place-items:center}
+    .ring:before{content:"✓";width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:#0a3025;font-size:34px;font-weight:900}
+    .activity{margin:18px 0}
+    .event{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+    .dot{width:10px;height:10px;margin-top:5px;border-radius:50%;background:var(--mint)}
+    .event p{margin:0;font-size:14px}.event small{display:block;color:var(--muted);margin-top:4px}
+    .dashboard-head{display:flex;justify-content:space-between;align-items:start}
+    .badge{font-size:11px;background:rgba(215,255,112,.12);color:var(--lime);padding:7px 9px;border-radius:99px;font-weight:900}
+    .progress-card{background:var(--navy2);border:1px solid var(--line);border-radius:24px;padding:16px;margin:14px 0}
+    .money-row{display:flex;justify-content:space-between;align-items:end}
+    .money-row strong{font-size:26px;letter-spacing:-1px}.money-row small{color:var(--muted)}
+    .bar{height:9px;background:rgba(255,255,255,.08);border-radius:99px;margin:14px 0 8px;overflow:hidden}
+    .bar span{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--lime));border-radius:99px;transition:width .25s}
+    .people{display:grid;gap:8px}
+    .person{display:flex;align-items:center;gap:11px;padding:12px;background:rgba(255,255,255,.045);border-radius:16px;border:1px solid rgba(255,255,255,.055)}
+    .person .face{margin:0;border:0}.person-info{flex:1}.person b,.person small{display:block}.person small{color:var(--muted);margin-top:3px}
+    .state{font-size:11px;font-weight:900;padding:6px 9px;border-radius:99px}
+    .state.ok{color:var(--mint);background:rgba(102,226,184,.09)}
+    .state.wait{color:var(--danger);background:rgba(255,184,132,.09)}
+    .bottom{position:absolute;left:0;right:0;bottom:0;padding:14px 20px 20px;background:linear-gradient(transparent,var(--navy) 22%);z-index:4}
+    .toast{
+      position:absolute;left:50%;bottom:96px;transform:translate(-50%,15px);background:white;color:var(--navy);
+      padding:10px 14px;border-radius:12px;font-size:13px;font-weight:900;opacity:0;transition:.25s;white-space:nowrap;z-index:10;
+    }
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:480px){body{padding:0;background:var(--navy)}.phone{width:100%;height:100vh;min-height:620px;border-radius:0;box-shadow:none}}
+  </style>
+</head>
+<body>
+  <main class="phone" aria-label="Ví SAA - Khớp Nhóm">
+    <div class="statusbar"><span>22:15</span><span>● ◔ ▰</span></div>
+    <header class="top">
+      <button class="round-btn back" id="back" aria-label="Quay lại">‹</button>
+      <div class="brand">ví·<i>saa</i></div>
+      <div class="top-actions">
+        <button class="reset-btn" id="resetAll" title="Đưa về trạng thái ban đầu">↺ Reset</button>
+      </div>
+    </header>
+
+    <!-- Screen 1: Thông báo bill đến muộn trong Ví SAA + ô Nói hoặc gõ (Case 3) -->
+    <section class="screen active" data-screen="invite">
+      <div class="delay-pill">⏱ An vừa gửi bill sau bữa ăn 2 tiếng</div>
+      <h1>Đến lúc hoàn tiền cho An.</h1>
+      <p class="sub">Thông tin chia tiền, QR và số tiền đã khớp sẵn trong Ví SAA — bạn không cần hỏi lại số tài khoản.</p>
+
+      <div class="invite">
+        <div class="avatars"><div class="face">AN</div><div class="face">B</div><div class="face">C</div><div class="face">D</div></div>
+        <small>NHÓM · 4 NGƯỜI · LẨU TỐI THỨ SÁU</small>
+        <div class="who">
+          <div class="face">C</div>
+          <div><span>Phần của bạn (Chi)</span><b id="inviteAmount">247.000₫</b></div>
+        </div>
+      </div>
+
+      <div class="cmd-box">
+        <div class="cmd-label"><span>Nói hoặc gõ lệnh nhanh</span><span>Ví SAA Copilot</span></div>
+        <div class="cmd-row">
+          <input id="quickCmd" type="text" value="Chuyển An 247k tiền lẩu T6" aria-label="Nói hoặc gõ lệnh chuyển tiền" />
+          <button class="cmd-go" id="runCmd">Chạy</button>
+        </div>
+      </div>
+
+      <button class="primary" data-go="confirm" style="margin-top:14px">Kiểm tra phần của tôi</button>
+      <div class="btn-row">
+        <button class="secondary" id="remindLater">Nhắc sau 30 phút</button>
+        <button class="ghost" id="notMe">Không phải của tôi</button>
+      </div>
+    </section>
+
+    <!-- Screen 2: Kiểm tra & Edit / Undo / Cancel -->
+    <section class="screen" data-screen="confirm">
+      <div class="eyebrow">Kiểm tra & chỉnh sửa</div>
+      <h2>Khớp lại trong 5 giây.</h2>
+      <p class="sub">Bỏ tick món bạn không dùng để tự tính lại, hoặc bấm Hoàn tác nếu chỉnh nhầm.</p>
+
+      <div class="amount-card">
+        <small>SỐ TIỀN BẠN CẦN TRẢ</small>
+        <div class="amount-big" id="confirmAmount">247.000₫</div>
+        <span class="matched" id="matchBadge">✓ Khớp với bill gốc của An</span>
+        <div class="line-items" id="lineItems"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="secondary" id="undoEdit">↺ Hoàn tác (Undo)</button>
+        <button class="secondary" id="cancelFlow">Hủy / Để sau</button>
+      </div>
+
+      <div class="bottom">
+        <button class="primary" data-go="pay">Xác nhận & mở QR thanh toán</button>
+      </div>
+    </section>
+
+    <!-- Screen 3: QR kèm số tiền & nội dung điền sẵn -->
+    <section class="screen" data-screen="pay">
+      <div class="eyebrow">Chuyển khoản cho An</div>
+      <h2>Quét QR là xong.</h2>
+      <p class="sub">Số tiền và nội dung đã điền sẵn — không cần gõ tay.</p>
+
+      <div class="qr-wrap">
+        <div class="qr" aria-label="Mã QR thanh toán"><div class="qr-tag" id="qrTag">247K</div></div>
+        <b id="payAmount">247.000₫</b>
+        <p>LAU T6 · CHI · HOAN TIEN AN</p>
+        <div class="bank"><span>MB BANK · AN NGUYEN</span><b>•• 2819</b></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="secondary" id="openBank">Mở app ngân hàng</button>
+        <button class="secondary" id="cancelPay">Hủy giao dịch</button>
+      </div>
+      <div class="bottom">
+        <button class="primary" id="confirmPaid">Tôi đã chuyển khoản</button>
+      </div>
+    </section>
+
+    <!-- Screen 4: Đã hoàn tất + Undo -->
+    <section class="screen" data-screen="paid">
+      <div class="success">
+        <div class="ring"></div>
+        <div class="eyebrow">Đã ghi nhận lúc 22:16</div>
+        <h1>An đã nhận được báo trả.</h1>
+        <p class="sub">Không cần chụp màn hình hay nhắn “check nhé” vào nhóm chat.</p>
+      </div>
+
+      <div class="activity">
+        <div class="event"><span class="dot"></span><div><p><b id="paidSummary">247.000₫</b> đã khớp cho An</p><small>Đối chiếu tự động theo nội dung chuyển khoản</small></div></div>
+        <div class="event"><span class="dot"></span><div><p>Nhóm còn chờ <b>1 người</b> (Dũng)</p><small id="groupCollected">577.000₫ / 824.000₫ đã thu</small></div></div>
+      </div>
+
+      <button class="primary" data-go="dashboard">Xem tiến độ cả nhóm</button>
+      <button class="secondary" id="undoPaid" style="margin-top:10px">↺ Hoàn tác (bấm nhầm)</button>
+    </section>
+
+    <!-- Screen 5: Tiến độ nhóm & Nhắc người còn lại -->
+    <section class="screen" data-screen="dashboard">
+      <div class="dashboard-head"><div><div class="eyebrow">Lẩu tối thứ Sáu</div><h2>Gần đủ rồi.</h2></div><span class="badge">KHỚP 3/4</span></div>
+      <div class="progress-card">
+        <div class="money-row"><div><small>ĐÃ THU LẠI</small><strong id="dashCollected">577.000₫</strong></div><small>70%</small></div>
+        <div class="bar"><span style="width:70%"></span></div>
+        <small>Còn Dũng (309.000₫) chưa mở link</small>
+      </div>
+      <div class="people">
+        <div class="person"><div class="face">AN</div><div class="person-info"><b>An</b><small>Người trả hộ · 310.000₫</small></div><span class="state ok">ĐÃ CHỐT</span></div>
+        <div class="person"><div class="face">B</div><div class="person-info"><b>Bình</b><small>268.000₫ · 20:16</small></div><span class="state ok">ĐÃ TRẢ</span></div>
+        <div class="person"><div class="face">C</div><div class="person-info"><b>Chi (Bạn)</b><small id="chiDashSub">247.000₫ · vừa xác nhận</small></div><span class="state ok">ĐÃ TRẢ</span></div>
+        <div class="person"><div class="face">D</div><div class="person-info"><b>Dũng</b><small>309.000₫ · chưa mở link</small></div><span class="state wait" id="dungState">CHƯA XEM</span></div>
+      </div>
+      <div class="bottom">
+        <div class="btn-row">
+          <button class="secondary" id="remind">Nhắc Dũng 1 chạm</button>
+          <button class="primary" id="resetBottom">↺ Reset test</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="toast" id="toast">Đã cập nhật</div>
+  </main>
+
+  <script>
+    const defaultItems = [
+      { id: 'lau', name: 'Combo lẩu nấm · 1/4', price: 130000, checked: true },
+      { id: 'rau', name: 'Rau & nấm · 1/4', price: 30000, checked: true },
+      { id: 'nuoc', name: 'Nước uống · 1/4', price: 35000, checked: true },
+      { id: 'trangmieng', name: 'Tráng miệng · 1/3', price: 40000, checked: true },
+      { id: 'phi', name: 'Phí phục vụ', price: 12000, checked: true }
+    ];
+
+    let items = structuredClone(defaultItems);
+    let historyStack = ['invite'];
+    const screens = [...document.querySelectorAll('.screen')];
+    const backBtn = document.getElementById('back');
+    const toast = document.getElementById('toast');
+
+    const fmt = (n) => n.toLocaleString('vi-VN') + '₫';
+    const currentTotal = () => items.filter(i => i.checked).reduce((s, i) => s + i.price, 0);
+
+    function note(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(note._t);
+      note._t = setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    function renderAmounts() {
+      const total = currentTotal();
+      const orig = defaultItems.reduce((s, i) => s + i.price, 0);
+      document.getElementById('inviteAmount').textContent = fmt(total);
+      document.getElementById('confirmAmount').textContent = fmt(total);
+      document.getElementById('payAmount').textContent = fmt(total);
+      document.getElementById('paidSummary').textContent = fmt(total);
+      document.getElementById('qrTag').textContent = Math.round(total / 1000) + 'K';
+      document.getElementById('chiDashSub').textContent = `${fmt(total)} · vừa xác nhận`;
+
+      const badge = document.getElementById('matchBadge');
+      if (total === orig) {
+        badge.textContent = '✓ Khớp với bill gốc của An';
+      } else {
+        badge.textContent = `Đã chỉnh (chênh ${fmt(orig - total)} so với bill gốc)`;
+      }
+    }
+
+    function renderLines() {
+      const wrap = document.getElementById('lineItems');
+      wrap.innerHTML = '';
+      items.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'line' + (item.checked ? '' : ' excluded');
+        row.innerHTML = `
+          <label><input type="checkbox" ${item.checked ? 'checked' : ''} data-idx="${idx}" /><span>${item.name}</span></label>
+          <b>${fmt(item.price)}</b>
+        `;
+        wrap.appendChild(row);
+      });
+      const totalRow = document.createElement('div');
+      totalRow.className = 'line total';
+      totalRow.innerHTML = `<span>Tổng phần của bạn</span><b>${fmt(currentTotal())}</b>`;
+      wrap.appendChild(totalRow);
+
+      wrap.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.onchange = (e) => {
+          const i = Number(e.target.dataset.idx);
+          items[i].checked = e.target.checked;
+          renderLines();
+          renderAmounts();
+        };
+      });
+    }
+
+    function go(name, push = true) {
+      screens.forEach(s => s.classList.toggle('active', s.dataset.screen === name));
+      if (push && historyStack.at(-1) !== name) historyStack.push(name);
+      backBtn.style.visibility = name === 'invite' ? 'hidden' : 'visible';
+      document.querySelector('.screen.active').scrollTop = 0;
+    }
+
+    function resetPrototype() {
+      items = structuredClone(defaultItems);
+      historyStack = ['invite'];
+      document.getElementById('quickCmd').value = 'Chuyển An 247k tiền lẩu T6';
+      document.getElementById('dungState').textContent = 'CHƯA XEM';
+      renderLines();
+      renderAmounts();
+      go('invite', false);
+      note('Đã reset về trạng thái ban đầu');
+    }
+
+    document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+    backBtn.onclick = () => {
+      if (historyStack.length > 1) historyStack.pop();
+      go(historyStack.at(-1), false);
+    };
+
+    document.getElementById('resetAll').onclick = resetPrototype;
+    document.getElementById('resetBottom').onclick = resetPrototype;
+
+    document.getElementById('runCmd').onclick = () => {
+      const cmd = document.getElementById('quickCmd').value.trim();
+      if (!cmd) return note('Hãy nhập hoặc nói lệnh chuyển tiền');
+      note('Đã khớp lệnh → mở QR thanh toán');
+      go('pay');
+    };
+
+    document.getElementById('remindLater').onclick = () => note('Đã đặt nhắc lại sau 30 phút');
+    document.getElementById('notMe').onclick = () => note('Đã báo An: đây không phải phần của bạn');
+
+    document.getElementById('undoEdit').onclick = () => {
+      items = structuredClone(defaultItems);
+      renderLines();
+      renderAmounts();
+      note('Đã hoàn tác về bill gốc');
+    };
+    document.getElementById('cancelFlow').onclick = () => {
+      go('invite', false);
+      historyStack = ['invite'];
+      note('Đã hủy — giữ lại để thanh toán sau');
+    };
+
+    document.getElementById('openBank').onclick = () => note('Đang mở app ngân hàng với QR điền sẵn…');
+    document.getElementById('cancelPay').onclick = () => {
+      go('confirm');
+      note('Đã hủy giao dịch');
+    };
+    document.getElementById('confirmPaid').onclick = () => {
+      if (currentTotal() <= 0) return note('Số tiền phải lớn hơn 0₫');
+      go('paid');
+    };
+    document.getElementById('undoPaid').onclick = () => {
+      go('pay');
+      note('Đã hoàn tác xác nhận chuyển khoản');
+    };
+    document.getElementById('remind').onclick = () => {
+      document.getElementById('dungState').textContent = 'ĐÃ NHẮC';
+      note('Đã gửi nhắc Dũng 1 chạm');
+    };
+
+    renderLines();
+    renderAmounts();
+  </script>
+</body>
+</html>
