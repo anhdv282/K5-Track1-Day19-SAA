@@ -5,7 +5,7 @@
 | Option | Người dựng | Công cụ (Figma / HTML / Paper) | Link | Đã mở public? |
 |---|---|---|---|---|
 | A | ……… | ……… | ……… | ☐ |
-| B | ……… | ……… | ……… | ☐ |
+| B | Vũ Đức Anh | HTML | [Khớp Nhóm](https://anhdv282.github.io/K5-Track1-Day19-SAA/prototype/prototype-B/) | ☑ |
 | C | ……… | ……… | ……… | ☐ |
 
 ## Điểm bắt đầu chung / Reset
