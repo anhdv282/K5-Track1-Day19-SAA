@@ -7,7 +7,7 @@
 
 - **Case nghiên cứu (giữ từ ngày 17):** Chia tiền và hoàn trả trong chi tiêu chung của nhóm
 - **Người dùng mục tiêu:** Thành viên nhóm phải thanh toán lại phần chia của mình
-- **Tóm tắt bối cảnh:** ………
+- **Tóm tắt bối cảnh:** Case 3 ngày 17 (ví điện tử: chuyển tiền bằng một câu) ban đầu giả định chỗ vướng nằm ở thao tác chuyển tiền. Qua 3 phỏng vấn người vừa hoàn lại tiền ăn cho bạn đã trả hộ (P01 Khánh Linh, P02 Hiếu, P03 Đoàn), nhóm thấy thao tác chuyển không khó (quét QR là xong); phần lớn thời gian trôi qua ở khâu chờ người trả hộ gửi bill, báo số tiền và gửi QR hoặc số tài khoản (từ vài tiếng đến 2–3 hôm). Nhóm vì vậy điều chỉnh (Refine) trọng tâm từ "chuyển tiền nhanh hơn" sang "thông tin chia tiền đến muộn khiến người nợ dễ trì hoãn hoặc quên". Chưa có bằng chứng người dùng thật sự quên, đó là ẩn số buổi test ngày 19 cần trả lời.
 
 ## 2. Hypothesis Problem
 
