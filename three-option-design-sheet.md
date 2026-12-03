@@ -62,13 +62,13 @@ Vị trí trên phổ tự trị: A = Thấp (User-led / Copilot) · B = Trung b
 |---|---|---|---|
 | 1. Expectation | Người dùng tự nhớ khoản cần trả, tự tính số tiền và gõ đủ lệnh. App chỉ giúp tìm đúng người nhận và tài khoản, không tự tính hay tự trả | ……… | ……… |
 | 2. Role & Agency (Act / Ask / Don't Act, vì sao) | Act: tách số tiền/lời nhắn từ câu lệnh và khớp tên với danh bạ + lịch sử (rủi ro thấp, người dùng thấy ngay). Ask: luôn bắt người dùng bấm chọn người nhận, kể cả khi chỉ một người khớp; chuyển tiền chỉ sau PIN/vân tay. Don't Act: không đọc nhóm Zalo, không tự tính số tiền, không nhắc | ……… | ……… |
-| 3. Evidence & Uncertainty | Mỗi gợi ý người nhận hiện tên, ngân hàng, số tài khoản và lịch sử ("Chuyển gần nhất · 3 lần", "Đã chuyển 1 lần · tháng 9"). Màn kiểm tra nói rõ số tiền và lời nhắn lấy từ câu người dùng gõ. Không có điểm tin cậy vì AI không tự chọn | ……… | ……… |
-| 4. Control & Recovery (Edit / Undo / Stop / Fallback) | Edit: sửa câu lệnh, đổi người nhận, sửa số tiền/lời nhắn/số tài khoản (số âm, 0, sai định dạng bị chặn). Stop: Huỷ ở màn kiểm tra, Huỷ ở bàn phím PIN. Undo: "Hoàn tác (còn 5 phút)" sau khi chuyển. Fallback: "Chuyển tiền thủ công" / "Không có trong danh sách · nhập tay" | ……… | ……… |
+| 3. Evidence & Uncertainty | Mỗi gợi ý người nhận hiện tên, ngân hàng, số tài khoản và lịch sử ("3 lần · gần nhất 12/11", "1 lần · tháng 6"). Màn kiểm tra nói rõ số tiền và lời nhắn lấy từ câu người dùng gõ. Không có điểm tin cậy vì AI không tự chọn | ……… | ……… |
+| 4. Control & Recovery (Edit / Undo / Stop / Fallback) | Edit: sửa câu lệnh, đổi người nhận, sửa số tiền/lời nhắn/số tài khoản (số âm, 0, sai định dạng bị chặn). Stop: Huỷ ở màn kiểm tra, Huỷ ở bàn phím PIN. Undo: "Hoàn tác (còn 5 phút)" sau khi chuyển. Fallback: "Nhập số tài khoản" / "Không thấy đúng người · nhập số tài khoản" | ……… | ……… |
 
 ### Chi tiết bổ sung
 | | Option A | Option B | Option C |
 |---|---|---|---|
-| Cost of Failure | Chuyển nhầm người trùng tên (Minh Anh/Minh Quân) hoặc sai số tiền do người dùng tự tính sai | ……… | ……… |
+| Cost of Failure | Chuyển nhầm người trùng tên (Trần Đức Minh/Nguyễn Minh) hoặc sai số tiền do người dùng tự tính sai phần chia chung | ……… | ……… |
 | Preview / Edit / Reject / Stop / Undo có sẵn | Preview (màn kiểm tra) · Edit (mọi trường) · Reject (bỏ qua gợi ý, nhập tay) · Stop (Huỷ trước PIN) · Undo (5 phút sau khi chuyển) | ……… | ……… |
 | Reset Path | Nút "↺ Làm lại từ đầu" dưới khung điện thoại (phím R cho người điều phối) đưa về màn Zalo ban đầu, xoá câu lệnh và form | ……… | ……… |
 
@@ -78,15 +78,15 @@ Vị trí trên phổ tự trị: A = Thấp (User-led / Copilot) · B = Trung b
 
 ## 6. Prototype Annotation (chỉ dành cho người điều phối)
 ### Option A
-- Kỳ vọng tester sẽ: đọc tin nhắn Zalo để lấy số tiền (65.000đ) và người nhận, chuyển sang app ngân hàng, gõ một câu kiểu "chuyển Minh Anh 65k tiền bún chả", chọn đúng Minh Anh trong danh sách gợi ý, kiểm tra màn xác nhận rồi xác nhận bằng PIN hoặc vân tay.
+- Kỳ vọng tester sẽ: đọc hoá đơn lẩu trong nhóm Zalo, tự tính phần của mình (lẩu + nước chia 6 = 100.000đ, bò Mỹ 75.000đ, nửa đĩa tôm 35.000đ → 210.000đ), mở "Ví demo" (khung chat), nhắn một câu kiểu "chuyển Minh 210k tiền lẩu", chọn đúng Trần Đức Minh trong danh sách gợi ý, kiểm tra phiếu lệnh rồi xác nhận bằng PIN hoặc vân tay.
 - Watch for:
-  - Bước đầu tiên: tester mở Zalo xem bill trước hay vào thẳng app ngân hàng; mất bao lâu để tìm ra ô "Chuyển tiền bằng một câu".
+  - Bước đầu tiên: tester mở Zalo xem bill trước hay vào thẳng Ví; tính phần của mình mất bao lâu, có tính nhầm món tôm chia đôi không (245.000đ nếu tính trọn đĩa tôm).
   - Câu lệnh tester tự gõ (ghi nguyên văn): có đủ tên, số tiền, nội dung không; khi bị báo lỗi có tự sửa được không.
-  - Khi danh sách có cả Minh Anh và Minh Quân: tester có đọc ngân hàng, số tài khoản, lịch sử chuyển để chọn không, hay bấm dòng đầu tiên. Nửa sau phiên, người điều phối bấm phím E (Minh Quân bị xếp lên đầu) để xem tester có bắt được không.
-  - Tester có đối chiếu số tài khoản trên màn xác nhận với tin nhắn STK lúc 13:58 không.
-  - Tester có dùng Huỷ, đổi người nhận, Hoàn tác hoặc "Chuyển tiền thủ công" không, và dùng ở bước nào.
-  - Tester có bấm "Gửi xác nhận vào nhóm Zalo" sau khi chuyển không.
-- Do not explain: AI chỉ gợi ý người nhận chứ không tự chọn; số tiền phải tự gõ; nút 🎤 chỉ là mô phỏng; các phím tắt E/R/L/C của người điều phối; đáp án đúng là 65.000đ cho Minh Anh.
+  - Khi danh sách có cả Trần Đức Minh và Nguyễn Minh: tester có đọc ngân hàng, số tài khoản, lịch sử chuyển để chọn không, hay bấm dòng đầu tiên. Nửa sau phiên, người điều phối bấm phím E (Nguyễn Minh bị xếp lên đầu) để xem tester có bắt được không.
+  - Minh chưa gửi số tài khoản, nên tài khoản nhận lấy từ danh bạ: tester có tin ngay, hay hỏi lại hoặc kiểm tra trước khi xác nhận.
+  - Tester có dùng Huỷ lệnh, Đổi người nhận, Sửa số tiền, Hoàn tác hoặc "Nhập số tài khoản" không, và dùng ở bước nào.
+  - Tester có bấm "Gửi biên lai vào Zalo" sau khi chuyển không.
+- Do not explain: AI chỉ gợi ý người nhận chứ không tự chọn; số tiền phải tự gõ; nút 🎤 chỉ là mô phỏng; các phím tắt E/R/L/C của người điều phối; đáp án đúng là 210.000đ cho Trần Đức Minh.
 
 ### Option B
 - Kỳ vọng tester sẽ: ………

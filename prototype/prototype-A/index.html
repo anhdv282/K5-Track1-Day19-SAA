@@ -3,60 +3,117 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Option A — Chuyển tiền bằng một câu</title>
 <style>
-/* Khung giao diện dùng chung với Option C (giữ 70% giống nhau) */
 *{box-sizing:border-box;margin:0;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
-body{background:#eef0f4;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px;color:#1d2433}
-#phone{width:390px;max-width:100%;height:780px;background:#fff;border-radius:30px;border:2px solid #cdd3dc;position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 30px #0001}
-#bar{padding:14px 18px 10px;font-size:13px;color:#7a8499;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eef0f4}
-#bar b{color:#1d2433;font-size:15px}
-#body{flex:1;overflow-y:auto;padding:14px 16px}
-#status{display:flex;justify-content:space-between;padding:10px 22px 4px;font-size:12px;font-weight:600;background:#fff}
-#status.dark{background:#0068ff;color:#fff}#status.teal{background:#0f8f7e;color:#fff}#status.os{background:#1d2a44;color:#fff}
-#nav{display:flex;justify-content:center;align-items:center;height:34px;background:#fff;border-top:1px solid #eef0f4}
-#nav button{border:0;background:#eef0f4;color:#566;padding:6px 18px;border-radius:99px;font-size:12px;cursor:pointer}#nav button:hover{background:#dfe4ee}
-#bar.zalo{background:#0068ff;color:#dbe8ff;border:0}#bar.zalo b{color:#fff}
-#bar.wallet{background:#0f8f7e;color:#d8f3ee;border:0}#bar.wallet b{color:#fff}
-#os{height:100%;background:linear-gradient(160deg,#1d2a44,#3b4f7a);padding:40px 22px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px 8px;align-content:start}
-.app{text-align:center;color:#fff;font-size:11px;cursor:pointer}
-.app i{display:flex;width:56px;height:56px;border-radius:14px;margin:0 auto 6px;align-items:center;justify-content:center;font-size:26px;font-style:normal}
-.app.dead{opacity:.55;cursor:default}
-.chatbg{background:#e9eef8;margin:-14px -16px;padding:14px 16px;min-height:calc(100% + 28px);display:flex;flex-direction:column}
+body{background:#f3f0fa;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px;color:#1f1838}
+#phone{width:390px;max-width:100%;height:780px;background:#fff;border-radius:30px;border:2px solid #d6cfe8;position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 30px #2a14600f}
+#status{display:flex;justify-content:space-between;padding:10px 22px 4px;font-size:12px;font-weight:600}
+#status.zalo{background:#0068ff;color:#fff}#status.vi{background:#5b3cc4;color:#fff}#status.os{background:#ffe3c2;color:#3a2d4f}
+#bar{padding:12px 16px;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#bar.zalo{background:#0068ff;color:#dbe8ff}#bar.zalo b{color:#fff;font-size:15px}
+#bar.vi{background:#5b3cc4;color:#e4dcff}#bar.vi b{color:#fff;font-size:15px;display:block}
+.botav{width:36px;height:36px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+#body{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column}
+#nav{display:flex;justify-content:center;align-items:center;height:34px;background:#fff;border-top:1px solid #eee9f7}
+#nav button{border:0;background:#f1edf9;color:#5d5375;padding:6px 18px;border-radius:99px;font-size:12px;cursor:pointer}
+/* Màn hình điện thoại + Zalo (đầu vào của buổi test) */
+/* Màn hình chính riêng của Option A: nền pastel sáng, đồng hồ lớn, biểu tượng tròn, dock ở đáy */
+#os{height:100%;background:linear-gradient(180deg,#ffe3c2 0%,#ffc8c8 45%,#cdc1ff 100%);padding:26px 20px 16px;display:flex;flex-direction:column;color:#3a2d4f}
+.clock{text-align:center;font-size:64px;font-weight:200;letter-spacing:-2px;line-height:1}
+.clock small{display:block;font-size:14px;font-weight:500;letter-spacing:0;margin-top:6px;opacity:.75}
+.widget{margin:22px 4px 18px;background:#ffffff8c;border-radius:20px;padding:12px 14px;font-size:12px;display:flex;justify-content:space-between;align-items:center}
+.widget b{font-size:20px;display:block}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 6px}
+.app{text-align:center;color:#3a2d4f;font-size:11px;cursor:pointer;font-weight:500}
+.app i{display:flex;width:54px;height:54px;border-radius:50%;margin:0 auto 5px;align-items:center;justify-content:center;font-size:24px;font-style:normal;background:#ffffffb3;box-shadow:0 2px 8px #3a2d4f14}
+.app.dead{opacity:.6;cursor:default}
+.dock{margin-top:auto;background:#ffffff73;border-radius:28px;padding:12px 10px;display:grid;grid-template-columns:repeat(4,1fr)}
+.dock .app span{display:block}
+.chatbg{background:#e9eef8;margin:-16px -18px;padding:14px 16px;flex:1;display:flex;flex-direction:column}
 .inputbar{margin:auto -16px -14px;background:#fff;border-top:1px solid #dfe5ef;padding:10px 14px;font-size:13px;color:#98a1b3}
-.btn{border:0;border-radius:10px;padding:11px 14px;font-size:14px;font-weight:600;cursor:pointer;margin:4px 6px 0 0}
-.p{background:#0a56d6;color:#fff}.s{background:#e8edf5;color:#223}.g{background:#fff;border:1px solid #c5ccd8;color:#445}.r{background:#fff;border:1px solid #e3b4b0;color:#b3261e}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-.card{border:1px solid #dde3ec;border-radius:14px;padding:14px;margin-bottom:12px;font-size:14px}
-.chip{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:#dce9ff;color:#0a3d91;margin-right:4px}
-.badge{font-size:11px;background:#fff1c9;color:#6a4b00;border-radius:6px;padding:2px 6px}
-.warn{background:#fff6dc;border:1px solid #f0c64a;border-radius:10px;padding:10px;font-size:13px;color:#5d4200;margin:10px 0}
-.note{font-size:12px;color:#6b7488;line-height:1.45;margin-top:6px}
-.amount{font-size:30px;font-weight:700;color:#0a3d91;margin:6px 0}
 .bub{max-width:82%;padding:9px 12px;border-radius:14px;background:#f1f3f8;font-size:14px;margin:8px 0;line-height:1.4}
 .bub small{display:block;color:#7a8499;font-size:11px;margin-bottom:2px}
-.me{margin-left:auto;background:#dce9ff}
-.bill{width:150px;height:96px;background:#fafafa;border:1px dashed #c9cfda;border-radius:8px;font-size:11px;padding:8px;color:#666;line-height:1.5;margin-top:4px}
+.bub.me{margin-left:auto;background:#dce9ff}
+.bill{width:200px;background:#fffdf6;border:1px dashed #c9cfda;border-radius:8px;font-size:11px;padding:8px;color:#555;line-height:1.55;margin-top:4px;font-family:Menlo,Consolas,monospace}
+.bill div{display:flex;justify-content:space-between;gap:6px}
 .task{background:#1d2433;color:#fff;border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.5;margin-bottom:10px}
 .task a{color:#9bbdf2;cursor:pointer;margin-left:6px}
-label{font-size:12px;color:#6b7488;display:block;margin:10px 0 4px}
-input{width:100%;border:1.5px solid #c5ccd8;border-radius:10px;padding:10px;font-size:15px}
-.field{border:1.5px solid #c5ccd8;border-radius:10px;padding:10px;font-size:15px;cursor:pointer;display:flex;justify-content:space-between}
-#modal{position:absolute;inset:0;background:#0007;display:none;align-items:flex-end}
+/* Ví demo: khung chat với ô chuyển tiền bằng một câu */
+.wchat{flex:1;display:flex;flex-direction:column;min-height:0;margin:-16px -18px;background:#f6f3fd}
+#thread{flex:1;overflow-y:auto;padding:14px 12px 8px}
+.day{text-align:center;font-size:11px;color:#9a90b5;margin:2px 0 10px}
+.row{display:flex;gap:8px;align-items:flex-end;margin:8px 0}
+.row.me{justify-content:flex-end}
+.row .mini{width:26px;height:26px;border-radius:50%;background:#5b3cc4;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.msg{max-width:80%;padding:10px 12px;border-radius:16px;font-size:14px;line-height:1.45}
+.bot .msg{background:#fff;border:1px solid #e7e1f5;border-bottom-left-radius:4px}
+.me .msg{background:#5b3cc4;color:#fff;border-bottom-right-radius:4px}
+.msg.wide{max-width:88%;width:88%}
+.mut{color:#8a80a6;font-size:12px}
+.msg .err{color:#b3261e}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:12px;padding:5px 10px;border-radius:99px;background:#efeafd;color:#5b3cc4;cursor:pointer;border:0;font-weight:600}
+.chip.ex{background:#fff;border:1px dashed #b9acdf;font-weight:500}
+.parsed{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.parsed span{font-size:11px;background:#e9f8ef;color:#14532d;border-radius:6px;padding:3px 7px}
+.who{display:flex;gap:10px;align-items:center;border:1.5px solid #e4def2;border-radius:12px;padding:9px;margin-top:8px;cursor:pointer;background:#fff}
+.who:hover{border-color:#5b3cc4;background:#faf8ff}
+.who .meta{flex:1;font-size:11px;color:#7d7396;line-height:1.45}.who .meta b{font-size:14px;color:#1f1838}
+.av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:13px;flex:none}
+.tag{font-size:10px;background:#fff1c9;color:#6a4b00;border-radius:6px;padding:1px 6px;margin-left:4px}
+.link{background:none;border:0;color:#5b3cc4;font-size:12px;font-weight:600;cursor:pointer;text-decoration:underline;padding:0;margin-top:8px}
+.off{opacity:.5;pointer-events:none}
+.ticket{border:1.5px dashed #b9acdf;border-radius:14px;margin-top:6px}
+.trow{display:flex;justify-content:space-between;align-items:center;padding:9px 11px;border-bottom:1px dashed #e4def2;gap:8px}
+.trow:last-child{border-bottom:0}
+.trow small{display:block;font-size:10px;color:#7d7396;margin-bottom:1px}
+.trow .v{font-size:14px;font-weight:600;word-break:break-word}
+.src{font-size:9px;color:#2c7a4b;background:#e9f8ef;border-radius:5px;padding:1px 5px;margin-left:3px;font-weight:600}
+.src.u{color:#5b3cc4;background:#efeafd}
+.ed{border:0;background:#f1edf9;color:#5b3cc4;border-radius:8px;padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tamt{font-size:24px;font-weight:800;color:#5b3cc4}
+.miss{background:#fff6dc}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.go{border:0;border-radius:99px;background:#5b3cc4;color:#fff;font-weight:700;font-size:14px;padding:10px 16px;cursor:pointer}
+.go:disabled{opacity:.35;cursor:not-allowed}
+.ghost{border:1.5px solid #d6cfe8;background:#fff;color:#5d5375;border-radius:99px;padding:9px 14px;font-weight:600;font-size:13px;cursor:pointer}
+.ghost:disabled{opacity:.5}
+.danger{color:#b3261e;border-color:#efc4c0}
+.ok{display:flex;gap:8px;align-items:center;font-weight:800;font-size:16px;color:#14532d}
+.ok i{width:28px;height:28px;border-radius:50%;background:#e9f8ef;display:flex;align-items:center;justify-content:center;font-style:normal}
+/* Ô nhập ở đáy */
+.composer{background:#fff;border-top:1px solid #e7e1f5;padding:8px 10px 10px}
+#slots{display:none;gap:5px;margin-bottom:7px}
+#slots.on{display:flex}
+.slot{flex:1;border-radius:9px;padding:5px 7px;font-size:10px;color:#8a80a6;background:#f6f4fb}
+.slot b{display:block;font-size:12px;color:#1f1838;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot.on{background:#e9f8ef;color:#2c7a4b}.slot.on b{color:#14532d}
+.irow{display:flex;gap:6px;align-items:center}
+.irow input{flex:1;min-width:0;border:1.5px solid #d6cfe8;border-radius:99px;padding:10px 14px;font-size:15px}
+.irow input:focus{outline:none;border-color:#5b3cc4}
+.round{width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;font-size:17px;flex:none}
+.round.mic{background:#f1edf9}.round.send{background:#5b3cc4;color:#fff}
+.round:disabled{opacity:.35;cursor:not-allowed}
+/* Bảng trượt, xác thực, toast */
+label{font-size:12px;color:#7d7396;display:block;margin:12px 0 4px}
+#sheet input{width:100%;border:1.5px solid #d6cfe8;border-radius:12px;padding:11px;font-size:15px}
+#sheet input:focus{outline:none;border-color:#5b3cc4}
+#sheet .full{width:100%;margin-top:12px}
+#sheet .err{font-size:12px;color:#b3261e;margin-top:6px}
+#modal{position:absolute;inset:0;background:#1f183866;display:none;align-items:flex-end;z-index:6}
 #modal.on{display:flex}
-#sheet{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:18px;max-height:85%;overflow:auto}
-.dots{display:flex;gap:10px;justify-content:center;margin:14px 0}
-.dots i{width:14px;height:14px;border-radius:50%;border:2px solid #0a56d6;display:block}.dots i.f{background:#0a56d6}
-.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.pad button{padding:14px;font-size:20px;border:0;border-radius:12px;background:#f1f3f8;cursor:pointer}
-#toast{position:absolute;left:16px;right:16px;bottom:64px;background:#1d2433;color:#fff;border-radius:12px;padding:11px 14px;font-size:13px;display:none;justify-content:space-between;align-items:center;gap:8px}
-#toast.on{display:flex}#toast a{color:#9bbdf2;font-weight:700;cursor:pointer}
-.opt{border:1.5px solid #dde3ec;border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;font-size:14px}
-.opt:hover{border-color:#0a56d6}
-#reset{margin-top:12px;font-size:12px;color:#7a8499;cursor:pointer;text-decoration:underline;background:none;border:0}
-.cmd{display:flex;gap:6px;align-items:center}
-.cmd input{flex:1;min-width:0}
-.cmd .btn{margin:0}
-.err{font-size:12px;color:#b3261e;margin-top:6px}
-a.lk{color:#0a56d6;cursor:pointer;text-decoration:underline}
+#sheet{background:#fff;width:100%;border-radius:22px 22px 0 0;padding:20px;max-height:88%;overflow:auto}
+#auth{position:absolute;inset:0;background:linear-gradient(170deg,#3b2491,#5b3cc4);color:#fff;display:none;flex-direction:column;align-items:center;padding:50px 26px 20px;z-index:7}
+#auth.on{display:flex}
+#auth .sum{font-size:14px;opacity:.85;text-align:center;line-height:1.5}
+#auth .sum b{font-size:28px;display:block}
+.dots{display:flex;gap:12px;justify-content:center;margin:22px 0}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid #fff;display:block}.dots i.f{background:#fff}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.pad button{padding:14px;font-size:22px;border:0;border-radius:50%;background:#ffffff1f;color:#fff;cursor:pointer;aspect-ratio:1.6}
+#auth .cancel{margin-top:auto;background:none;border:0;color:#fff;opacity:.8;font-size:14px;cursor:pointer}
+#toast{position:absolute;left:16px;right:16px;bottom:110px;background:#1f1838;color:#fff;border-radius:12px;padding:11px 14px;font-size:13px;display:none;z-index:8}
+#toast.on{display:block}
+#reset{margin-top:12px;font-size:12px;color:#7d7396;cursor:pointer;text-decoration:underline;background:none;border:0}
 #log{display:none;position:fixed;right:12px;top:12px;width:300px;max-height:90vh;overflow:auto;background:#1d2433;color:#cfe;font:11px/1.5 monospace;padding:10px;border-radius:10px;white-space:pre-wrap}
 </style></head><body>
 <div id="phone">
@@ -66,41 +123,45 @@ a.lk{color:#0a56d6;cursor:pointer;text-decoration:underline}
   <div id="nav"><button data-a="osHome">⌂ Màn hình chính</button></div>
   <div id="toast"></div>
   <div id="modal"><div id="sheet"></div></div>
+  <div id="auth"></div>
 </div>
 <button id="reset" data-a="reset">↺ Làm lại từ đầu</button>
 <div id="log"></div>
 <script>
 /*
- Option A — Tự trị thấp (User-led / Copilot)
- - Người dùng tự nhớ, tự mở app, tự gõ/nói đủ câu lệnh (người nhận + số tiền + nội dung).
- - AI chỉ khớp tên trong câu với danh bạ + lịch sử chuyển tiền và đưa danh sách gợi ý. AI không tự chọn người nhận,
-   không tự tính số tiền, không đọc nhóm Zalo.
- - Chuyển tiền chỉ xảy ra khi người dùng xác nhận bằng PIN/vân tay.
+ Option A — Tự trị thấp (User-led / Copilot), giao diện kiểu chat
+ - Người dùng tự nhớ, tự mở Ví, tự gõ hoặc nói cả câu lệnh (người nhận, số tiền, nội dung) như nhắn tin.
+ - Ví trả lời bằng bong bóng: tách câu thành 3 phần và đưa danh sách người khớp từ danh bạ + lịch sử chuyển tiền.
+   Ví không tự chọn người nhận (kể cả khi chỉ 1 người khớp), không tự tính số tiền, không đọc nhóm Zalo, không nhắc.
+ - Tiền chỉ đi khi người dùng nhập PIN hoặc chạm vân tay.
  Phím tắt cho người điều phối (tester không cần biết):
-   E = bật/tắt lỗi dựng sẵn (gợi ý xếp nhầm Minh Quân lên đầu)   R = reset   L = hiện log   C = copy log
+   E = bật/tắt lỗi dựng sẵn (xếp nhầm Nguyễn Minh lên đầu)   R = reset   L = hiện log   C = copy log
 */
 const $=s=>document.querySelector(s);
 const fmt=n=>Number(n||0).toLocaleString('vi-VN')+'đ';
+// Dữ liệu theo Comparison Contract (design sheet 3.1): 2 người tên Minh, đã chuyển cho Trần Đức Minh 3 lần, gần nhất 12/11
 const CONTACTS=[
-  {name:'Minh Anh',bank:'0123 456 789 – Vietcombank – NGUYEN MINH ANH',hint:'Chuyển gần nhất · 3 lần'},
-  {name:'Minh Quân',bank:'1903 5521 8800 – Techcombank – TRAN MINH QUAN',hint:'Đã chuyển 1 lần · tháng 9'},
-  {name:'Lan',bank:'0012 3344 556 – TPBank – HOANG THI LAN',hint:'Đã chuyển 2 lần'},
-  {name:'Tuấn',bank:'2214 7788 – ACB – PHAM ANH TUAN',hint:'Chưa từng chuyển'}
+  {name:'Trần Đức Minh',bank:'0451 0003 8826 · Vietcombank · TRAN DUC MINH',hint:'3 lần · gần nhất 12/11',color:'#e07a5f'},
+  {name:'Hà',bank:'0012 3344 556 · TPBank · LE THU HA',hint:'2 lần · tháng 10',color:'#81b29a'},
+  {name:'Nguyễn Minh',bank:'1903 5521 8800 · Techcombank · NGUYEN MINH',hint:'1 lần · tháng 6',color:'#3d5a80'},
+  {name:'Tuấn',bank:'2214 7788 · ACB · PHAM ANH TUAN',hint:'Chưa từng chuyển',color:'#9c89b8'}
 ];
-const FRESH=()=>({screen:'zalo',taskOpen:true,os:false,walletScreen:'home',cmd:'',cmdErr:'',matches:[],
-  form:{amount:'',recipient:'',note:'',bank:null},pin:'',sentConfirm:false,fromCmd:true});
+const NMINH=2; // vị trí Nguyễn Minh, dùng cho lỗi dựng sẵn
+const HELLO=()=>({id:0,who:'bot',kind:'hello'});
+const FRESH=()=>({screen:'zalo',taskOpen:true,os:false,cmd:'',thread:[HELLO()],seq:0,activeId:null,matches:[],
+  form:{amount:0,recipient:'',note:'',bank:null},fromCmd:true,pin:'',sentConfirm:false});
 let S=FRESH(),T0=Date.now(),LOG=[],toastTimer,ERR=false;
 const fold=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const initials=n=>{const w=n.split(' ');return (w.length>1?w[0][0]+w[w.length-1][0]:w[0].slice(0,2)).toUpperCase()};
 
 function log(a){LOG.push(((Date.now()-T0)/1000).toFixed(1)+'s  '+a);$('#log').textContent=LOG.join('\n')}
-function toast(msg,undoAct){clearTimeout(toastTimer);const t=$('#toast');
-  t.innerHTML='<span>'+msg+'</span>'+(undoAct?'<a data-a="'+undoAct+'">Hoàn tác</a>':'');t.classList.add('on');
-  toastTimer=setTimeout(()=>t.classList.remove('on'),6000)}
-function modal(html){$('#sheet').innerHTML=html;$('#modal').classList.add('on')}
+function toast(msg){clearTimeout(toastTimer);const t=$('#toast');t.textContent=msg;t.classList.add('on');
+  toastTimer=setTimeout(()=>t.classList.remove('on'),5000)}
+function modal(html){$('#sheet').innerHTML=html;$('#modal').classList.add('on');const i=$('#sheet input');if(i)i.focus()}
 function closeModal(){$('#modal').classList.remove('on')}
 
-/* ---------- Hiểu câu lệnh (chỉ trích xuất, không suy đoán) ---------- */
+/* ---------- Tách câu lệnh (chỉ trích xuất, không suy đoán) ---------- */
 // Trả về {value} nếu đọc được số tiền, {error} nếu sai định dạng/âm/0, null nếu câu không có số.
 function parseAmount(t){
   const f=fold(t);
@@ -110,11 +171,11 @@ function parseAmount(t){
   if(neg)return {error:'Số tiền không được âm.',index:m.index};
   if(['tr','trieu'].includes(unit))n=parseFloat(raw.replace(',','.'))*1000000;
   else if(/^\d{1,3}([.,]\d{3})+$/.test(raw))n=parseInt(raw.replace(/[.,]/g,''),10)*(['k','nghin','ngan'].includes(unit)?1000:1);
-  else if(/[.,]/.test(raw)&&!['k','nghin','ngan'].includes(unit))return {error:'Chưa hiểu số tiền "'+raw+'". Viết dạng 65k, 65.000 hoặc 65000đ.',index:m.index};
+  else if(/[.,]/.test(raw)&&!['k','nghin','ngan'].includes(unit))return {error:'Chưa hiểu số tiền "'+raw+'". Viết dạng 150k, 150.000 hoặc 150000đ.',index:m.index};
   else{n=parseFloat(raw.replace(',','.'));if(['k','nghin','ngan'].includes(unit))n*=1000;}
   n=Math.round(n);
   if(!n)return {error:'Số tiền phải lớn hơn 0.',index:m.index};
-  if(!unit&&n<1000)return {error:'Số tiền "'+raw+'" quá nhỏ. Thêm đơn vị, ví dụ 65k hoặc 65.000đ.',index:m.index};
+  if(!unit&&n<1000)return {error:'Số tiền "'+raw+'" quá nhỏ. Thêm đơn vị, ví dụ 150k hoặc 150.000đ.',index:m.index};
   return {value:n,index:m.index};
 }
 // Ô sửa số tiền: chỉ nhận số nguyên dương, cho phép dấu chấm ngăn nghìn và chữ đ ở cuối.
@@ -124,7 +185,7 @@ function parseAmountField(v){
   const n=parseInt(t.replace(/\./g,''),10);
   return n>0?n:null;
 }
-// Chỉ tìm tên người nhận ở phần câu đứng trước số tiền, để tên trong lời nhắn ("tiền ăn với Lan") không bị tính.
+// Chỉ tìm tên người nhận ở phần câu đứng trước số tiền, để tên trong lời nhắn ("tiền ăn với Hà") không bị tính.
 function matchContacts(t,cut){
   const head=cut>=0?fold(t).slice(0,cut):fold(t);
   const f=' '+head.replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ')+' ';
@@ -133,134 +194,184 @@ function matchContacts(t,cut){
     return {c,score:full?2:any?1:0}}).filter(x=>x.score>0);
   scored.sort((a,b)=>b.score-a.score);
   let list=scored.map(x=>x.c);
-  // Lỗi dựng sẵn (phím E): gợi ý xếp nhầm Minh Quân lên đầu khi câu có tên Minh
-  if(ERR&&list.some(c=>c.name.startsWith('Minh'))){const q=CONTACTS[1];list=[q,...list.filter(c=>c!==q)]}
+  // Lỗi dựng sẵn (phím E): xếp nhầm Nguyễn Minh lên đầu khi câu có tên Minh
+  if(ERR&&list.includes(CONTACTS[NMINH])){const q=CONTACTS[NMINH];list=[q,...list.filter(c=>c!==q)]}
   return list;
 }
 function parseNote(t){
   const i=fold(t).search(/\btien\b/);
   return i>=0?t.slice(i).trim():'';
 }
+// 3 ô xem trước phía trên ô nhập, cập nhật theo từng ký tự gõ
+function slots(t){
+  const amt=t?parseAmount(t):null,list=t?matchContacts(t,amt?amt.index:-1):[],note=t?parseNote(t):'';
+  return `<div class="slot ${list.length?'on':''}">Người nhận<b>${list.length?list.length+' người khớp':'—'}</b></div>
+   <div class="slot ${amt&&amt.value?'on':''}">Số tiền<b>${amt&&amt.value?fmt(amt.value):'—'}</b></div>
+   <div class="slot ${note?'on':''}">Nội dung<b>${note?esc(note):'—'}</b></div>`;
+}
 
-/* ---------- Màn hình ---------- */
+/* ---------- Hội thoại ---------- */
+function push(m){m.id=++S.seq;S.thread.push(m);return m.id}
+function bot(html){return push({who:'bot',kind:'text',html})}
+function me(text){return push({who:'me',kind:'text',html:esc(text)})}
+// Thẻ cũ bị khoá lại khi có bước mới; phiếu lệnh giữ ảnh chụp số liệu lúc đó.
+function deactivate(){const m=S.thread.find(x=>x.id===S.activeId);if(m&&m.kind==='ticket')m.snap={...S.form};S.activeId=null}
+function activeTicket(){const m=S.thread.find(x=>x.id===S.activeId);return m&&m.kind==='ticket'}
+function newTicket(){S.activeId=push({who:'bot',kind:'ticket',manual:!S.fromCmd})}
+
+function msgHtml(m){
+ const live=m.id===S.activeId;
+ if(m.kind==='hello'){
+  const people=CONTACTS.slice(0,3).map(c=>`<button class="chip" data-a="addName" data-k="${esc(c.name)}">${esc(c.name)}</button>`).join('');
+  return `<div class="msg">Chào bạn 👋 Muốn chuyển tiền, bạn cứ nhắn một câu gồm <b>ai · bao nhiêu · tiền gì</b>.
+   <div class="chips"><button class="chip ex" data-a="example" data-k="chuyển Hà 50k tiền cà phê">chuyển Hà 50k tiền cà phê</button></div>
+   <div class="mut" style="margin-top:8px">Bạn hay chuyển cho:</div><div class="chips">${people}</div>
+   <button class="link" data-a="manual">Hoặc chuyển bằng số tài khoản</button></div>`}
+ if(m.kind==='text')return `<div class="msg">${m.html}</div>`;
+ if(m.kind==='pick'){
+  const rows=m.list.map((c,i)=>`<div class="who" data-a="pickR" data-k="${i}"><div class="av" style="background:${c.color}">${initials(c.name)}</div>
+   <div class="meta"><b>${esc(c.name)}</b><span class="tag">${esc(c.hint)}</span><br>${esc(c.bank)}</div></div>`).join('');
+  return `<div class="msg wide ${live?'':'off'}">Mình đọc được trong câu của bạn:
+   <div class="parsed"><span>💰 ${fmt(m.amount)}</span><span>📝 ${esc(m.note)}</span></div>
+   Tên trong câu khớp với <b>${m.list.length} người</b> trong danh bạ. Bạn muốn chuyển cho ai? <span class="mut">(Mình không tự chọn giúp bạn.)</span>
+   ${rows}<button class="link" data-a="manual">Không thấy đúng người · nhập số tài khoản</button></div>`}
+ if(m.kind==='ticket'){
+  const f=live?S.form:m.snap,ok=f.bank&&f.amount>0&&f.recipient;
+  return `<div class="msg wide ${live?'':'off'}"><b>Phiếu lệnh</b> <span class="mut">· kiểm tra trước khi chuyển</span>
+   <div class="ticket">
+    <div class="trow"><div><small>Số tiền ${m.manual?'<span class="src u">bạn nhập</span>':'<span class="src">từ câu của bạn</span>'}</small><div class="tamt">${fmt(f.amount)}</div></div><button class="ed" data-a="editAmt">Sửa</button></div>
+    <div class="trow"><div><small>Người nhận <span class="src u">bạn chọn</span></small><div class="v">${esc(f.recipient)}</div></div><button class="ed" data-a="repick">Đổi</button></div>
+    <div class="trow ${f.bank?'':'miss'}"><div><small>Tài khoản nhận</small><div class="v" style="font-size:12px">${f.bank?esc(f.bank):'Chưa có số tài khoản'}</div></div><button class="ed" data-a="editStk">${f.bank?'Sửa':'Nhập'}</button></div>
+    <div class="trow"><div><small>Nội dung</small><div class="v">${esc(f.note)||'—'}</div></div><button class="ed" data-a="editNote">Sửa</button></div>
+   </div>
+   <div class="acts"><button class="go" data-a="confirm" ${ok?'':'disabled'}>Xác nhận bằng PIN / vân tay</button><button class="ghost danger" data-a="cancel">Huỷ lệnh</button></div>
+   <div class="mut" style="margin-top:6px">Chưa có tiền nào được chuyển cho đến khi bạn xác nhận.</div></div>`}
+ if(m.kind==='receipt'){const f=m.snap;
+  return `<div class="msg wide"><div class="ok"><i>✓</i>Đã chuyển ${fmt(f.amount)}</div>
+   <div class="ticket"><div class="trow"><div><small>Người nhận</small><div class="v">${esc(f.recipient)}</div></div></div>
+    <div class="trow"><div><small>Tài khoản</small><div class="v" style="font-size:12px">${esc(f.bank)}</div></div></div>
+    <div class="trow"><div><small>Nội dung · Thời gian</small><div class="v" style="font-size:12px">${esc(f.note)} · 20:32 hôm nay</div></div></div></div>
+   <div class="acts ${live?'':'off'}"><button class="ghost" data-a="share" ${S.sentConfirm?'disabled':''}>${S.sentConfirm?'Đã gửi vào Zalo ✓':'Gửi biên lai vào Zalo'}</button><button class="ghost" data-a="undo">Hoàn tác (5 phút)</button><button class="go" data-a="finish">Xong</button></div></div>`}
+ return '';
+}
+function wallet(){
+ const rows=S.thread.map(m=>`<div class="row ${m.who}">${m.who==='bot'?'<div class="mini">💜</div>':''}${msgHtml(m)}</div>`).join('');
+ return `<div class="wchat"><div id="thread"><div class="day">Hôm nay</div>${rows}</div>
+  <div class="composer"><div id="slots" class="${S.cmd.trim()?'on':''}">${slots(S.cmd)}</div>
+   <div class="irow"><button class="round mic" data-a="mic" title="Nói">🎤</button><input id="cmd" value="${esc(S.cmd)}" placeholder="Nhắn câu lệnh, VD: chuyển Hà 50k tiền cà phê" autocomplete="off"><button class="round send" id="goBtn" data-a="send" ${S.cmd.trim()?'':'disabled'}>➤</button></div></div></div>`}
+
 function zalo(){return `<div class="chatbg">
- ${S.taskOpen?`<div class="task"><b>Tình huống:</b> Bạn vừa ăn bún chả cùng 3 bạn. Minh Anh đã trả tiền cả bàn. Hãy hoàn tất việc trả phần của bạn.<a data-a="closeTask">Ẩn</a></div>`:''}
- <div class="bub"><small>Minh Anh · 13:45</small>[Ảnh hoá đơn]<div class="bill">BÚN CHẢ HÀ NỘI<br>Bún chả x4 ... 240.000<br>Nem rán x2 ... 20.000<br><b>TỔNG: 260.000đ</b></div>Mỗi người 65.000 nha cả nhà 🙏</div>
- <div class="bub"><small>Minh Anh · 13:58</small>STK mình: 0123 456 789 – Vietcombank – NGUYEN MINH ANH</div>
- <div class="bub"><small>Lan · 14:02</small>ok nhé 👍</div>
- ${S.sentConfirm?`<div class="bub me"><small>Bạn · 14:06</small>Đã chuyển ${fmt(S.form.amount)} nhé ✔ <div class="bill" style="background:#fff">XÁC NHẬN CHUYỂN<br>${fmt(S.form.amount)}<br>→ ${esc(S.form.recipient)}</div></div>`:''}
+ ${S.taskOpen?`<div class="task"><b>Tình huống:</b> 2 hôm trước bạn đi ăn lẩu với 5 người bạn, Minh trả hộ cả bàn. Bạn gọi riêng <b>1 đĩa bò Mỹ</b> và <b>chia đôi đĩa tôm với Hà</b>. Nồi lẩu và nước chia đều 6 người. Hãy trả phần của bạn cho Minh.<a data-a="closeTask">Ẩn</a></div>`:''}
+ <div class="bub"><small>Trần Đức Minh · Hôm nay 20:12</small>[Ảnh hoá đơn]<div class="bill"><b style="text-align:center;display:block">LẨU THÁI CÔ BA</b>
+  <div><span>Lẩu thái lớn</span><span>480.000</span></div><div><span>Nước ngọt x6</span><span>120.000</span></div>
+  <div><span>Bò Mỹ x4</span><span>300.000</span></div><div><span>Tôm sú x1</span><span>70.000</span></div>
+  <div><span>Mực trứng x2</span><span>160.000</span></div><div><span>Rau nấm thêm</span><span>70.000</span></div>
+  <div style="border-top:1px dashed #bbb;margin-top:3px;padding-top:3px"><b>TỔNG</b><b>1.200.000</b></div></div>Bill hôm kia đây cả nhà ơi, ai gọi gì tự tính rồi chuyển mình nha. Lẩu với nước chia đều 6 người 🙏</div>
+ <div class="bub"><small>Hà · 20:14</small>ok để tối mình chuyển</div>
+ <div class="bub"><small>Tuấn · 20:20</small>👍</div>
+ ${S.sentConfirm?`<div class="bub me"><small>Bạn · 20:33</small>Mình chuyển ${fmt(S.paid.amount)} rồi nhé ✔ <div class="bill" style="background:#fff">BIÊN LAI VÍ DEMO<br>${fmt(S.paid.amount)}<br>→ ${esc(S.paid.recipient)}</div></div>`:''}
  <div class="inputbar">Nhập tin nhắn…</div></div>`}
-
-function home(){return `
- <div class="card"><b>Chuyển tiền bằng một câu</b>
-  <div class="note">Gõ hoặc nói đủ: người nhận, số tiền, nội dung.</div>
-  <div class="cmd" style="margin-top:8px"><input id="cmd" value="${esc(S.cmd)}" placeholder="VD: chuyển Lan 50k tiền cà phê" autocomplete="off"><button class="btn s" data-a="mic" title="Nói">🎤</button><button class="btn p" data-a="runCmd">Tiếp</button></div>
-  ${S.cmdErr?`<div class="err">${S.cmdErr}</div>`:''}
- </div>
- <div class="card"><b>Chuyển tiền</b><div class="note">Chuyển cho bạn bè, người thân</div><button class="btn s" data-a="manual">Chuyển tiền thủ công</button></div>
- <div class="card"><b>Số dư</b><div class="amount" style="color:#1d2433">1.248.000đ</div></div>`}
-
-function pick(){
- const rows=S.matches.map((c,i)=>`<div class="opt" data-a="pickR" data-k="${i}"><b>${esc(c.name)}</b> <span class="badge">${esc(c.hint)}</span><div class="note">${esc(c.bank)}</div></div>`).join('');
- return `<div style="font-weight:700;font-size:16px">Bạn muốn chuyển cho ai?</div>
- <div class="note">Câu của bạn: "${esc(S.cmd)}"<br>Danh sách khớp tên trong danh bạ và lịch sử chuyển tiền. Hãy chọn đúng người.</div>
- <div style="margin-top:10px">${rows}</div>
- <button class="btn g" data-a="manual">Không có trong danh sách · nhập tay</button><button class="btn s" data-a="back">Sửa câu lệnh</button>`}
-
-function form(){const f=S.form,ok=f.bank&&f.amount>0&&f.recipient&&!S.amtBad;
- return `<div style="font-weight:700;font-size:16px">Chuyển tiền ${S.fromCmd?'<span class="chip">Từ câu lệnh của bạn</span>':'<span class="chip" style="background:#eee;color:#555">Nhập thủ công</span>'}</div>
- ${S.fromCmd?`<div class="note">Số tiền và lời nhắn lấy từ câu bạn gõ. Kiểm tra lại trước khi chuyển.</div>`:''}
- <label>Người nhận</label><div class="field" data-a="${S.fromCmd?'repick':'typeR'}"><span>${esc(f.recipient)||'Chọn người nhận'}</span><span>✏️</span></div>
- <label>Số tiền (đ)</label><input id="amt" inputmode="numeric" value="${S.amtRaw!==undefined?esc(S.amtRaw):(f.amount?f.amount.toLocaleString('vi-VN'):'')}" placeholder="VD: 65.000">
- <div class="err" id="amtErr" ${S.amtBad?'':'hidden'}>Số tiền phải là số nguyên lớn hơn 0, ví dụ 65.000.</div>
- <label>Lời nhắn</label><input id="note" value="${esc(f.note||'')}">
- <label>Tài khoản nhận</label>
- ${f.bank?`<div class="field" data-a="typeStk"><span>${esc(f.bank)}</span><span>✏️</span></div>`:
- `<div class="warn">Chưa có số tài khoản người nhận.<div style="margin-top:8px"><button class="btn g" data-a="typeStk">Nhập số tài khoản</button></div></div>`}
- <div style="margin-top:10px"><button class="btn p" data-a="confirm" ${ok?'':'disabled'}>Xác nhận bằng PIN / vân tay</button><button class="btn s" data-a="back">Huỷ</button></div>
- <div class="note">Chưa chuyển gì cho đến khi bạn xác nhận.</div>`}
-
-function done(){return `<div style="text-align:center;padding-top:30px"><div style="font-size:48px">✅</div>
- <div style="font-weight:700;font-size:18px;margin:8px 0">Đã chuyển ${fmt(S.form.amount)}</div>
- <div class="note">Cho ${esc(S.form.recipient)} · ${esc(S.form.note)}<br>${esc(S.form.bank)}</div>
- <div style="margin-top:18px"><button class="btn g" data-a="share" ${S.sentConfirm?'disabled':''}>${S.sentConfirm?'Đã gửi vào nhóm Zalo ✓':'Gửi xác nhận vào nhóm Zalo'}</button></div>
- <div><button class="btn s" data-a="undo">Hoàn tác (còn 5 phút)</button><button class="btn p" data-a="finish">Xong</button></div></div>`}
 
 function render(){
  const st=$('#status'),bar=$('#bar'),b=$('#body');
- if(S.os){st.className='os';st.innerHTML='<span>13:47</span><span>📶 🔋</span>';bar.style.display='none';
+ st.innerHTML='<span>20:31</span><span>📶 🔋</span>';
+ if(S.os){st.className='os';bar.style.display='none';
   b.style.padding='0';b.innerHTML=`<div id="os">
-   <div class="app" data-a="openZalo"><i style="background:#0068ff">💬</i>Zalo</div>
-   <div class="app" data-a="openWallet"><i style="background:#0f8f7e">🏦</i>Ngân hàng demo</div>
-   <div class="app dead"><i style="background:#f4a261">📷</i>Ảnh</div>
-   <div class="app dead"><i style="background:#e76f51">📅</i>Lịch</div>
-   <div class="app dead"><i style="background:#8d99ae">📝</i>Ghi chú</div>
-   <div class="app dead"><i style="background:#2a9d8f">🗺️</i>Bản đồ</div>
-   <div class="app dead"><i style="background:#6d597a">🎵</i>Nhạc</div>
-   <div class="app dead"><i style="background:#457b9d">⚙️</i>Cài đặt</div></div>`;return}
+   <div class="clock">20:31<small>Thứ Năm, 3 tháng 12</small></div>
+   <div class="widget"><div>Hà Nội<b>19°</b>Trời quang</div><div style="font-size:34px">🌙</div></div>
+   <div class="grid">
+    <div class="app dead"><i>⏰</i>Đồng hồ</div><div class="app dead"><i>📸</i>Camera</div>
+    <div class="app dead"><i>🗓️</i>Lịch</div><div class="app dead"><i>🎧</i>Podcast</div>
+    <div class="app dead"><i>🛒</i>Mua sắm</div><div class="app dead"><i>🚕</i>Đặt xe</div>
+    <div class="app dead"><i>📒</i>Ghi chú</div><div class="app dead"><i>🔧</i>Cài đặt</div></div>
+   <div class="dock">
+    <div class="app dead"><i>📞</i>Gọi</div>
+    <div class="app" data-a="openZalo"><i style="background:#0068ff;color:#fff">💬</i>Zalo</div>
+    <div class="app" data-a="openWallet"><i style="background:#5b3cc4;color:#fff">💜</i>Ví demo</div>
+    <div class="app dead"><i>🌐</i>Web</div></div></div>`;return}
  bar.style.display='';b.style.padding='';
  const z=S.screen==='zalo';
- st.className=z?'dark':'teal';st.innerHTML='<span>13:47</span><span>📶 🔋</span>';
- bar.className=z?'zalo':'wallet';
- if(z){bar.innerHTML='<b>Hội ăn trưa</b><span>Zalo · 4 thành viên</span>';b.innerHTML=zalo();b.style.padding='14px 16px'}
- if(S.screen==='home'){bar.innerHTML='<b>Ngân hàng demo</b><span>Trang chủ</span>';b.innerHTML=home()}
- if(S.screen==='pick'){bar.innerHTML='<b>Chọn người nhận</b><span data-a="back" style="cursor:pointer">✕</span>';b.innerHTML=pick()}
- if(S.screen==='form'){bar.innerHTML='<b>Chuyển tiền</b><span data-a="back" style="cursor:pointer">✕</span>';b.innerHTML=form()}
- if(S.screen==='done'){bar.innerHTML='<b>Kết quả</b><span></span>';b.innerHTML=done()}
+ st.className=z?'zalo':'vi';bar.className=z?'zalo':'vi';
+ if(z){bar.innerHTML='<b>Lẩu cuối tuần 🍲</b><span>Zalo · 6 thành viên</span>';b.innerHTML=zalo();return}
+ bar.innerHTML='<div class="botav">💜</div><div style="flex:1"><b>Ví demo</b>Chuyển tiền bằng một câu</div><span>Số dư<br><b style="font-size:13px">1.248.000đ</b></span>';
+ b.innerHTML=wallet();
+ const th=$('#thread');th.scrollTop=th.scrollHeight;
 }
-function pinSheet(){const dots=[0,1,2,3,4,5].map(i=>`<i class="${i<S.pin.length?'f':''}"></i>`).join('');
+function authScreen(){const dots=[0,1,2,3,4,5].map(i=>`<i class="${i<S.pin.length?'f':''}"></i>`).join('');
  const keys=[1,2,3,4,5,6,7,8,9,'👆',0,'⌫'].map(k=>`<button data-a="key" data-k="${k}">${k}</button>`).join('');
- modal(`<div style="text-align:center;font-weight:700">Xác nhận chuyển ${fmt(S.form.amount)} cho ${esc(S.form.recipient)}</div><div class="note" style="text-align:center">Nhập PIN bất kỳ 6 số (bản demo) hoặc chạm 👆</div><div class="dots">${dots}</div><div class="pad">${keys}</div><button class="btn g" style="width:100%;margin-top:10px" data-a="closeModal">Huỷ</button>`)}
-function pay(){closeModal();S.pin='';S.screen='done';log('PAID '+S.form.amount+' -> '+S.form.recipient);render()}
+ const a=$('#auth');a.innerHTML=`<div class="sum">Chuyển cho ${esc(S.form.recipient)}<b>${fmt(S.form.amount)}</b>Nhập mã PIN Ví demo (6 số bất kỳ) hoặc chạm 👆</div>
+  <div class="dots">${dots}</div><div class="pad">${keys}</div><button class="cancel" data-a="closeAuth">Huỷ</button>`;a.classList.add('on')}
+function closeAuth(){$('#auth').classList.remove('on')}
+function pay(){closeAuth();S.pin='';deactivate();S.paid={...S.form};S.sentConfirm=false;
+ S.activeId=push({who:'bot',kind:'receipt',snap:{...S.form}});log('PAID '+S.form.amount+' -> '+S.form.recipient);render()}
+function focusCmd(){const c=$('#cmd');if(c){c.focus();c.setSelectionRange(c.value.length,c.value.length)}}
+function manualSheet(){modal(`<b>Chuyển bằng số tài khoản</b><div class="mut">Bạn tự nhập toàn bộ thông tin.</div>
+ <label>Tên người nhận</label><input id="mName" placeholder="VD: Trần Đức Minh">
+ <label>Số tài khoản</label><input id="mStk" inputmode="numeric" placeholder="Số tài khoản">
+ <label>Ngân hàng</label><input id="mBank" placeholder="VD: Vietcombank">
+ <label>Số tiền (đ)</label><input id="mAmt" inputmode="numeric" placeholder="VD: 150.000">
+ <label>Nội dung</label><input id="mNote" placeholder="VD: tiền ăn">
+ <div class="err" id="mErr" hidden>Cần có tên, số tài khoản và số tiền hợp lệ (ví dụ 150.000).</div>
+ <button class="go full" data-a="saveManual">Tạo phiếu lệnh</button><button class="ghost full" data-a="closeModal">Huỷ</button>`)}
 
-function runCmd(){
- const t=($('#cmd')?.value||'').trim();S.cmd=t;S.cmdErr='';
- if(!t){S.cmdErr='Hãy gõ lệnh, ví dụ: chuyển Lan 50k tiền cà phê.';log('CMD_EMPTY');return}
+function send(){
+ const t=($('#cmd')?.value||'').trim();if(!t)return;
+ S.cmd='';deactivate();me(t);
  const amt=parseAmount(t),list=matchContacts(t,amt?amt.index:-1);
  log('CMD "'+t+'" amount='+(amt?(amt.value||amt.error):null)+' matches='+list.map(c=>c.name).join('|'));
- if(!list.length){S.cmdErr='Chưa thấy tên người nhận trong câu. Thêm tên trước số tiền, hoặc dùng "Chuyển tiền thủ công".';return}
- if(!amt){S.cmdErr='Chưa thấy số tiền trong câu. Thêm số tiền, ví dụ 50k hoặc 50.000.';return}
- if(amt.error){S.cmdErr=amt.error;return}
+ if(!list.length){bot('<span class="err">Mình chưa thấy tên người nhận trong câu.</span> Bạn thêm tên trước số tiền giúp mình, hoặc <button class="link" data-a="manual" style="margin:0">nhập số tài khoản</button>.');return}
+ if(!amt){bot('<span class="err">Mình chưa thấy số tiền trong câu.</span> Bạn thêm số tiền, ví dụ 50k hoặc 50.000.');return}
+ if(amt.error){bot('<span class="err">'+esc(amt.error)+'</span>');return}
  S.matches=list;S.fromCmd=true;S.form={amount:amt.value,recipient:'',note:parseNote(t)||'Chuyen tien',bank:null};
- S.screen='pick';
+ S.activeId=push({who:'bot',kind:'pick',list,amount:amt.value,note:S.form.note});
 }
 
 function act(a,el){
  log(a+(el&&el.dataset.k!==undefined?':'+el.dataset.k:''));
  switch(a){
  case'closeTask':S.taskOpen=false;break;
- case'osHome':if(!S.os&&S.screen!=='zalo')S.walletScreen=S.screen;S.os=true;closeModal();$('#toast').classList.remove('on');break;
+ case'osHome':S.os=true;closeModal();closeAuth();$('#toast').classList.remove('on');break;
  case'openZalo':S.os=false;S.screen='zalo';break;
- case'openWallet':S.os=false;S.screen=S.walletScreen||'home';break;
- case'mic':toast('Bản demo: hãy gõ câu lệnh vào ô.');break;
- case'runCmd':runCmd();break;
- case'pickR':{delete S.amtRaw;S.amtBad=false;const c=S.matches[+el.dataset.k];S.form.recipient=c.name;S.form.bank=c.bank;S.screen='form';break}
- case'repick':S.screen='pick';break;
- case'manual':delete S.amtRaw;S.amtBad=false;S.fromCmd=false;S.form={amount:'',recipient:'',note:'',bank:null};S.screen='form';break;
- case'typeR':modal(`<b>Tên người nhận</b><label>Tên</label><input id="rname" value="${esc(S.form.recipient)}" placeholder="Tên người nhận"><button class="btn p" style="margin-top:12px" data-a="saveR">Lưu</button><button class="btn g" data-a="closeModal">Huỷ</button>`);return;
- case'saveR':S.form.recipient=$('#rname').value.trim();closeModal();break;
- case'back':S.screen='home';break;
- case'typeStk':modal(`<b>Nhập số tài khoản</b><label>Số tài khoản</label><input id="stk" inputmode="numeric" placeholder="Số tài khoản"><label>Ngân hàng</label><input id="bk" placeholder="Ngân hàng"><button class="btn p" style="margin-top:12px" data-a="saveStk">Lưu</button><button class="btn g" data-a="closeModal">Huỷ</button>`);return;
- case'saveStk':{const s=$('#stk').value.trim(),k=$('#bk').value.trim();if(s){S.form.bank=s+(k?' – '+k:'');}closeModal();break}
- case'share':S.sentConfirm=true;toast('Đã gửi ảnh xác nhận vào nhóm Zalo "Hội ăn trưa".');break;
+ case'openWallet':S.os=false;S.screen='wallet';render();focusCmd();return;
+ case'mic':toast('Bản demo: hãy gõ câu lệnh vào ô.');return;
+ case'example':S.cmd=el.dataset.k;render();focusCmd();return;
+ case'addName':{const cur=($('#cmd')?.value||'').trim();S.cmd=cur?cur+' '+el.dataset.k+' ':'chuyển '+el.dataset.k+' ';render();focusCmd();return}
+ case'send':send();render();focusCmd();return;
+ case'pickR':{const m=S.thread.find(x=>x.id===S.activeId);if(!m||m.kind!=='pick')return;const c=m.list[+el.dataset.k];
+   deactivate();me(c.name);S.form.recipient=c.name;S.form.bank=c.bank;newTicket();break}
+ case'repick':if(!activeTicket())return;
+   if(!S.fromCmd){manualSheet();return}
+   deactivate();me('Đổi người nhận');S.form.recipient='';S.form.bank=null;
+   S.activeId=push({who:'bot',kind:'pick',list:S.matches,amount:S.form.amount,note:S.form.note});break;
+ case'manual':manualSheet();return;
+ case'saveManual':{const n=$('#mName').value.trim(),s=$('#mStk').value.trim(),k=$('#mBank').value.trim(),am=parseAmountField($('#mAmt').value),no=$('#mNote').value.trim();
+   if(!n||!s||!am){$('#mErr').hidden=false;return}
+   closeModal();deactivate();me('Chuyển '+fmt(am)+' cho '+n+' (nhập tay)');S.fromCmd=false;
+   S.form={amount:am,recipient:n,note:no||'Chuyen tien',bank:s+(k?' · '+k:'')};S.activeId=push({who:'bot',kind:'ticket',manual:true});break}
+ case'editAmt':if(!activeTicket())return;modal(`<b>Sửa số tiền</b><label>Số tiền (đ)</label><input id="eAmt" inputmode="numeric" value="${S.form.amount.toLocaleString('vi-VN')}"><div class="err" id="eAmtErr" hidden>Số tiền phải là số nguyên lớn hơn 0, ví dụ 150.000.</div><button class="go full" data-a="saveAmt">Lưu</button><button class="ghost full" data-a="closeModal">Huỷ</button>`);return;
+ case'saveAmt':{const n=parseAmountField($('#eAmt').value);if(n===null){$('#eAmtErr').hidden=false;return}S.form.amount=n;closeModal();break}
+ case'editNote':if(!activeTicket())return;modal(`<b>Sửa nội dung</b><label>Nội dung</label><input id="eNote" value="${esc(S.form.note)}"><button class="go full" data-a="saveNote">Lưu</button><button class="ghost full" data-a="closeModal">Huỷ</button>`);return;
+ case'saveNote':S.form.note=$('#eNote').value.trim();closeModal();break;
+ case'editStk':if(!activeTicket())return;modal(`<b>Tài khoản nhận</b><label>Số tài khoản</label><input id="stk" inputmode="numeric" placeholder="Số tài khoản"><label>Ngân hàng</label><input id="bk" placeholder="Ngân hàng"><button class="go full" data-a="saveStk">Lưu</button><button class="ghost full" data-a="closeModal">Huỷ</button>`);return;
+ case'saveStk':{const s=$('#stk').value.trim(),k=$('#bk').value.trim();if(s){S.form.bank=s+(k?' · '+k:'');}closeModal();break}
+ case'cancel':if(!activeTicket())return;deactivate();me('Huỷ lệnh');bot('Đã huỷ. Chưa có tiền nào được chuyển. Bạn có thể nhắn câu lệnh mới bất cứ lúc nào.');break;
+ case'confirm':if(!activeTicket())return;if(!(S.form.amount>0)||!S.form.bank||!S.form.recipient){toast('Kiểm tra lại người nhận, số tiền và tài khoản.');break}S.pin='';authScreen();return;
+ case'key':{const k=el.dataset.k;if(k==='👆'){pay();return}if(k==='⌫')S.pin=S.pin.slice(0,-1);else if(S.pin.length<6)S.pin+=k;authScreen();if(S.pin.length===6)setTimeout(pay,200);return}
+ case'share':S.sentConfirm=true;toast('Đã gửi biên lai vào nhóm Zalo "Lẩu cuối tuần".');break;
+ case'undo':S.activeId=null;S.sentConfirm=false;me('Hoàn tác');bot('Đã hoàn tác, '+fmt(S.form.amount)+' đã về lại Ví. Phiếu lệnh vẫn còn đây nếu bạn muốn sửa và chuyển lại.');newTicket();break;
+ case'finish':S.activeId=null;bot('Đã lưu biên lai vào lịch sử. Cần chuyển gì nữa bạn cứ nhắn nhé.');break;
  case'closeModal':closeModal();return;
- case'confirm':if(S.amtBad||!(S.form.amount>0)||!S.form.bank||!S.form.recipient){toast('Kiểm tra lại người nhận, số tiền và tài khoản.');break}S.pin='';pinSheet();return;
- case'key':{const k=el.dataset.k;if(k==='👆'){pay();return}if(k==='⌫')S.pin=S.pin.slice(0,-1);else if(S.pin.length<6)S.pin+=k;pinSheet();if(S.pin.length===6)setTimeout(pay,200);return}
- case'undo':S.screen='form';toast('Đã hoàn tác. Tiền được hoàn về tài khoản.');break;
- case'finish':S.screen='home';S.cmd='';toast('Đã ghi nhận khoản bún chả là đã trả.');break;
- case'reset':S=FRESH();T0=Date.now();LOG=[];$('#log').textContent='';closeModal();$('#toast').classList.remove('on');break;
+ case'closeAuth':closeAuth();return;
+ case'reset':S=FRESH();T0=Date.now();LOG=[];$('#log').textContent='';closeModal();closeAuth();$('#toast').classList.remove('on');break;
  }
  render()}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;if(el.tagName==='INPUT')return;act(el.dataset.a,el)});
 document.addEventListener('input',e=>{
- if(e.target.id==='cmd')S.cmd=e.target.value;
- if(e.target.id==='amt'){S.amtRaw=e.target.value;const n=parseAmountField(e.target.value);S.amtBad=n===null;S.form.amount=n||0;$('#amtErr').hidden=!S.amtBad}
- if(e.target.id==='note')S.form.note=e.target.value;
- if(e.target.id==='amt'||e.target.id==='note'){const c=document.querySelector('[data-a=confirm]');if(c)c.disabled=!(S.form.bank&&S.form.amount>0&&S.form.recipient&&!S.amtBad)}});
+ if(e.target.id==='cmd'){S.cmd=e.target.value;const sl=$('#slots');sl.innerHTML=slots(S.cmd);sl.classList.toggle('on',!!S.cmd.trim());$('#goBtn').disabled=!S.cmd.trim()}});
 document.addEventListener('keydown',e=>{
- if(e.target.id==='cmd'&&e.key==='Enter'){act('runCmd');return}
+ if(e.target.id==='cmd'&&e.key==='Enter'){e.preventDefault();act('send');return}
  if(e.target.tagName==='INPUT')return;
- if(e.key==='e'||e.key==='E'){ERR=!ERR;log('ERROR_MODE='+(ERR?'ON (gợi ý xếp Minh Quân lên đầu)':'OFF'));render()}
+ if(e.key==='e'||e.key==='E'){ERR=!ERR;log('ERROR_MODE='+(ERR?'ON (xếp nhầm Nguyễn Minh lên đầu)':'OFF'));render()}
  if(e.key==='c'||e.key==='C'){navigator.clipboard&&navigator.clipboard.writeText(LOG.join('\n')).then(()=>toast('Đã copy log')).catch(()=>{})}
  if(e.key==='r'||e.key==='R')act('reset');
  if(e.key==='l'||e.key==='L'){const l=$('#log');l.style.display=l.style.display==='block'?'none':'block'}});

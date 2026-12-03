@@ -36,9 +36,11 @@ Chi tiết xem [three-option-design-sheet.md](three-option-design-sheet.md). Lin
 
 | Option | Cơ chế hoạt động (ngắn gọn) | Mức tự trị Người–AI | Link prototype |
 |---|---|---|---|
-| A | Người dùng tự mở app, gõ đủ câu lệnh (người nhận + số tiền + nội dung); AI chỉ khớp tên với danh bạ/lịch sử chuyển tiền và đưa danh sách để người dùng tự chọn; chuyển sau khi xác nhận PIN/vân tay | Thấp (User-led / Copilot) | [Chuyển tiền bằng một câu](https://claude.ai/artifact/5wfEH6D4YHQXbjUJV7E2ix) · [mã nguồn](prototype/prototype-A/index.html) |
-| B | ……… | Trung bình (Co-creation) | ……… |
-| C | ……… | Cao (AI-initiated with review) | ……… |
+| A — Chuyển tiền bằng một câu | Người dùng gõ tên người nhận, số tiền và lời nhắn. Ví gợi ý người nhận từ danh bạ và lịch sử chuyển tiền. Người dùng chọn người, kiểm tra lệnh rồi xác nhận bằng PIN hoặc vân tay. | Thấp (User-led / Copilot) | [Mở bản A](https://anhdv282.github.io/K5-Track1-Day19-SAA/prototype/prototype-A/) · [Mã nguồn](prototype/prototype-A/index.html) |
+| B — Khớp Nhóm | Ví hiển thị các món đã tính vào phần của Chi. Chi có thể bỏ món để ví tính lại số tiền, mở QR đã điền sẵn rồi bấm “Tôi đã chuyển khoản”. | Trung bình (Co-creation) | [Mở bản B](https://anhdv282.github.io/K5-Track1-Day19-SAA/prototype/prototype-B/) · [Mã nguồn](prototype/prototype-B/index.html) |
+| C — Gợi ý khoản cần trả | Từ tin chia tiền trong nhóm, ví chủ động đề xuất trả cho Minh Anh. Người dùng có thể bỏ qua, để sau hoặc mở đề xuất, kiểm tra số tiền, chọn tài khoản nhận rồi xác nhận bằng PIN hoặc vân tay. | Cao (AI-initiated with review) | [Mở bản C](https://anhdv282.github.io/K5-Track1-Day19-SAA/prototype/prototype-C/) · [Mã nguồn](prototype/prototype-C/index.html) |
+
+**Dữ liệu trong các bản hiện tại.** A dùng đúng dữ liệu trong bảng 70% của design sheet: bữa lẩu 6 người, tổng 1.200.000đ, Minh trả hộ nhưng chưa chia tiền và chưa gửi số tài khoản, phần đúng của tester là 210.000đ, danh bạ có hai người tên Minh. C dùng đoạn chat bữa bún chả, trong đó Minh Anh báo mỗi người trả 65.000đ và gửi số tài khoản. B dùng bữa lẩu do An trả hộ, với phần của Chi ban đầu là 247.000đ. Nhóm cần thống nhất dữ liệu trước khi dùng ba bản để so sánh ảnh hưởng của mức tự trị.
 
 ## 4. Đóng góp của từng thành viên
 
@@ -56,9 +58,9 @@ Chi tiết xem [three-option-design-sheet.md](three-option-design-sheet.md). Lin
 
 ### Nguyễn Văn Ngọc Sơn — 2A202603600
 - **Option phụ trách:** **Option A — Chuyển tiền bằng một câu** (tự trị thấp) · [prototype](https://claude.ai/artifact/5wfEH6D4YHQXbjUJV7E2ix) · [mã nguồn](prototype/prototype-A/index.html)
-- **Đóng góp vào Human–AI Decision Table:** ………
-- **Hỗ trợ đồng đội:** ………
-- **Phiên test chủ trì:** [prototype-feedback-2A202603600.md](prototype-feedback-2A202603600.md)
+- **Đóng góp vào Human–AI Decision Table:** Ở cột A, mình mô tả cách ví dùng danh bạ và lịch sử chuyển tiền để gợi ý người nhận. Người dùng tự nhập số tiền, chọn đúng người dù chỉ có một gợi ý và duyệt bằng PIN hoặc vân tay. Nếu gợi ý sai, người dùng có thể đổi người nhận, nhập tài khoản thủ công hoặc huỷ lệnh. [Bảng quyết định Người–AI](three-option-design-sheet.md#5-humanai-decision-table)
+- **Hỗ trợ đồng đội:** Mình chuẩn bị bản nháp bảng 70%/30% và phần Distance Check để nhóm đối chiếu ai khởi động giao dịch và ai chọn người nhận ở từng phương án. Mình dựng A theo đúng dữ liệu trong bảng 70% (hoá đơn lẩu 1.200.000đ, phần 210.000đ, hai người tên Minh). Giao diện ví của A khác hẳn C: giao diện kiểu chat, người dùng nhắn một câu lệnh và ví trả lời bằng danh sách người khớp rồi phiếu lệnh; không có thẻ gợi ý hay thông báo.
+- **Phiên test chủ trì:** Mình phụ trách phiên với P01 — Nguyễn Xuân Khánh Linh. [Phiếu ghi chép của phiên](prototype-feedback-2A202603600.md)
 
 ## 5. Dữ liệu kiểm thử & Bài học
 
@@ -89,6 +91,6 @@ Chi tiết: [group-feedback-synthesis.md](group-feedback-synthesis.md)
 
 Chi tiết: [ai-support-log.md](ai-support-log.md)
 
-- **Công cụ AI đã dùng (ai dùng):** ………
-- **AI hỗ trợ hiệu quả ở khâu:** ………
-- **Điểm sai sót của AI nhóm đã tự sửa:** ………
+- **Công cụ AI đã dùng.** Nguyễn Văn Ngọc Sơn dùng Claude Code cho Option A và Codex để rà soát repo. Vũ Đức Anh dùng ChatGPT (Private Site) cho Option B.
+- **Khâu AI hỗ trợ.** Với A, Claude Code giúp Sơn phác thảo bảng so sánh, dựng bản HTML và kiểm tra cách ví đọc số tiền, tên người nhận. Với B, ChatGPT giúp dựng luồng tương tác từ kiểm tra phần ăn đến mở QR và ghi nhận đã trả.
+- **Điểm nhóm đã chỉnh sửa.** Sơn bác bỏ đề xuất để người dùng tự đặt nhắc vì khi hoá đơn đến muộn, họ vẫn thiếu dữ kiện để trả. Ở A, quá trình kiểm thử cũng phát hiện lỗi đọc số tiền dạng `0,065tr` và lỗi lấy tên trong lời nhắn làm người nhận.
