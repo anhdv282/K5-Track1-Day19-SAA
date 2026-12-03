@@ -1,8 +1,11 @@
 # Prototype Feedback Note — Vũ Đức Anh (2A202603714)
 
 **Họ tên người phỏng vấn:** Vũ Đức Anh · **Mã học viên:** 2A202603714
+
 **Tester / Bối cảnh:** P03 — Đoàn (phỏng vấn ngày 17)
+
 **Ngày test:** 03/12/2026 (dd/mm/yyyy) · **Thời lượng:** 10 phút
+
 **Relevant Context Question:** “Gần đây bạn có từng gặp khó khăn khi ……… không?” → Trả lời: ………
 
 ## 1. Ghi chép hành vi (Fact-First) — lần lượt cho A / B / C
