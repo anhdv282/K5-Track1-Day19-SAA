@@ -17,12 +17,7 @@
 | Control & Recovery | Không thấy dùng Sửa, Đổi, Huỷ hay Hoàn tác. Xác nhận bằng vân tay (*“Mình có vân tay”*). Bấm gửi biên lai sau khi hỏi *“Gửi biên lai vào Zalo à?”* | Người điều phối nói *“Phần combo bạn không ăn thì bạn có thể tích ra ngoài”*. Ghi âm không xác nhận tester có bỏ món nào | Không thấy trong ghi âm |
 | Help Needed (số lần hỏi người điều phối) | Khoảng 5 lần: cần làm gì, chuyển bao nhiêu, sao biết được, có phải Minh không, có gửi biên lai không. Người điều phối còn **đưa sẵn số tiền** | Khoảng 2 lần (phần của tôi là sao, bill ở đâu ra), cộng một lần người điều phối chủ động chỉ cách bỏ món | Khoảng 1–2 lần, cộng phần người điều phối dẫn đường về màn hình chính |
 
-**Selected Option:** Option A
-**Trade-offs (sẵn sàng hy sinh gì):** Tester chọn A dù ở A vẫn phải tự chia tiền. Đổi lại, tester được một flow mình hiểu và ví không đọc tin nhắn Zalo. Tuy vậy, tester nói rõ là muốn phần chia tiền được tự động (xem câu 3).
-**Counter-evidence (điều làm nhóm “vỡ mộng”):**
-- Giả định của A là người dùng tự biết số tiền. Trong phiên này tester không tự tính mà hỏi người điều phối. Người điều phối đưa số sai (600.000đ, rồi 200.000đ; đáp án đúng là 210.000đ), nên phiên này không kiểm chứng được việc tự tính đúng phần của mình.
-- Insight ngày 17 nói chỗ chậm *“không phải trí nhớ”*, nhưng ở câu hỏi bối cảnh tester kể mình **quên** vì QR đến đúng lúc đang bận, và phải khoảng một tuần sau mới quyết toán xong.
-- Tester muốn hệ thống tự chia tiền như C, nhưng lại không thích C vì ví phải đọc tin nhắn Zalo.
+Selected Option:
 
 ## 2. Câu hỏi so sánh — trả lời nguyên văn của tester
 1. Chọn A/B/C, vì sao? → “chắc là cái này ok nhất… bởi vì là mình hiểu được cái flow của nó ấy. Còn cái ví này mình thực ra không hiểu tại sao nó tự dưng hiện cái bill này lên… nó không được rõ ràng… Cái này thì ok, nó là ở trong cái app Zalo trước, xong rồi mình có thể back lại màn hình chính, xong rồi vào ví, rồi mình chuyển đúng không? Cái đó thì mình thấy nó tiện hơn. Còn cái app này thực ra nó cũng có cái flow đấy nhưng mà… nó không có mấy cái để mình bấm… bấm bấm như ở cái option A này… bấm bấm option A thì mình thấy nó sẽ dễ dùng hơn ấy.”
