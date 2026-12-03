@@ -65,27 +65,30 @@ Chi tiết xem [three-option-design-sheet.md](three-option-design-sheet.md). Lin
 ## 5. Dữ liệu kiểm thử & Bài học
 
 ### 5.1 Dữ kiện quan sát từng phiên
-- **Phiên 1 (Đặng Việt Anh):** ………
-- **Phiên 2 (Vũ Đức Anh):** ………
+- **Phiên 1 (Đặng Việt Anh):** Test với P02 Hiếu ngày 03/12/2026, 15 phút. Ở A, tester đọc Zalo từng dòng rồi vào app ngân hàng, ấn mà không cần đọc. Ở B, tester không chắc đó có đúng khoản phải chuyển nên không ấn gì rồi bỏ cuộc. Ở C, tester hiểu nhầm là ấn luôn là chuyển và bỏ qua bước PIN. Tester chọn C vì có tin xác nhận gửi lại trong Zalo. Tester muốn tự xác nhận, chỉ giao AI đọc và so sánh, và lo không biết AI đúng hay sai. Chi tiết: [phiếu feedback](prototype-feedback-2A202603685.md)
+- **Phiên 2 (Vũ Đức Anh):** Test với P03 Đoàn ngày 03/12/2026, 10 phút. Ở A, tester khó tìm nút bấm, kéo thanh 3 lần rồi nhấn “Tiếp tục”. B bị chê nhiều bước, C bị chê nhiều chữ. Tester chọn A vì dễ dùng. Tester muốn tự xác nhận chuyển khoản, để AI tìm và điền thông tin, và lo về bảo mật và độ chính xác của AI. Chi tiết: [phiếu feedback](prototype-feedback-2A202603714.md)
 - **Phiên 3 (Nguyễn Văn Ngọc Sơn):** Test với P01 ngày 03/12/2026, khoảng 10 phút. Ở câu hỏi bối cảnh, tester kể nhóm phải khoảng một tuần sau mới quyết toán xong, và mình từng quên trả vì QR đến đúng lúc đang bận. Ở A, tester không tự tính được phần của mình mà hỏi người điều phối, rồi chọn Trần Đức Minh, đọc lại số tài khoản, xác nhận bằng vân tay và gửi biên lai. Tester chọn A vì hiểu được flow, không thích C vì ví phải đọc tin nhắn Zalo, và muốn phần chia tiền được tự động. Người điều phối đã chỉ đường và đưa số tiền, nên dữ liệu First Action và cách tính tiền của phiên này yếu. Chi tiết: [phiếu feedback](prototype-feedback-2A202603600.md)
 
 ### 5.2 Bảng tổng hợp 3 phiên
 
 | Nội dung | Feedback 1 | Feedback 2 | Feedback 3 | Pattern / Đối lập |
 |---|---|---|---|---|
-| First Action | ……… | ……… | A: hỏi *“bây giờ mình cần làm gì với mấy cái app này nhỉ?”*; người điều phối đã chỉ QR và đưa sang Ví demo trước khi tester làm (không tự phát) | ……… |
-| Major Breakdown | ……… | ……… | A: không biết phải trả bao nhiêu (*“làm thế nào để biết mình chuyển bao nhiêu?”*), người điều phối đưa số (600.000đ rồi 200.000đ; đúng là 210.000đ). B: *“không hiểu cái bill này ở đâu ra”* | ……… |
-| Control Taken | ……… | ……… | A: đọc lại số tài khoản, hỏi người điều phối để xác nhận Trần Đức Minh, xác nhận bằng vân tay, gửi biên lai vào Zalo; không dùng Sửa/Huỷ/Hoàn tác | ……… |
-| Selected Option | ……… | ……… | Option A: *“mình hiểu được cái flow của nó”*, có *“mấy cái để mình bấm”* | ……… |
-| Key Trade-off | ……… | ……… | Chấp nhận tự chia tiền để có flow dễ hiểu và ví không đọc tin nhắn Zalo (*“hơi ảnh hưởng tới cái mức độ bảo mật”*), nhưng muốn phần chia tiền được tự động | ……… |
+| First Action | A: vào Zalo trước, đọc từng dòng. B: đọc xong rồi không biết làm gì tiếp. C: đọc Zalo từng dòng rồi dừng lại | A: thanh kéo app. B: thông báo. C: thông báo | A: hỏi *“bây giờ mình cần làm gì với mấy cái app này nhỉ?”*; người điều phối đã chỉ QR và đưa sang Ví demo trước khi tester làm (không tự phát) | Cả ba tester đều đọc tin trong Zalo hoặc thông báo trước, chưa ai tự đi thẳng vào thao tác chuyển. Ở P02 và P01, tester dừng lại vì không biết bước tiếp theo |
+| Major Breakdown | B: không chắc đó có đúng khoản phải chuyển không nên không ấn gì, rồi bỏ cuộc. C: hiểu nhầm là ấn luôn là chuyển, bỏ qua bước xác nhận PIN. A: vào app ngân hàng ấn mà không cần đọc | A: khó tìm nút bấm. B: nhiều bước. C: nhiều chữ | A: không biết phải trả bao nhiêu (*“làm thế nào để biết mình chuyển bao nhiêu?”*), người điều phối đưa số (600.000đ rồi 200.000đ; đúng là 210.000đ). B: *“không hiểu cái bill này ở đâu ra”* | B làm cả ba tester vướng (không hiểu bill từ đâu ra, không chắc đúng khoản, nhiều bước). Chỗ vướng nằm ở khâu hiểu và biết số tiền, không nằm ở thao tác chuyển |
+| Control Taken | Cả ba option: thoát bằng cách thoát app. Phiếu không ghi việc dùng Sửa, Huỷ hay Hoàn tác. Hỏi người điều phối: A 1 lần, B 0 lần, C 2 lần | A: tự kéo thanh (kéo 3 lần rồi nhấn “Tiếp tục”). B: tự mở thông báo. C: bấm loạn nút | A: đọc lại số tài khoản, hỏi người điều phối để xác nhận Trần Đức Minh, xác nhận bằng vân tay, gửi biên lai vào Zalo; không dùng Sửa/Huỷ/Hoàn tác | Không phiếu nào ghi tester dùng Sửa, Huỷ hay Hoàn tác. Tester lấy lại quyền kiểm soát bằng cách đọc lại, hỏi người điều phối hoặc thoát app |
+| Selected Option | Option C: *“Tôi chọn C vì nó có thể gửi lại tin nhắn confirm trong Zalo”* | Option A: *“Chọn A vì dễ dùng”* | Option A: *“mình hiểu được cái flow của nó”*, có *“mấy cái để mình bấm”* | P01 và P03 chọn A vì hiểu được flow và dễ dùng. P02 chọn C vì có tin xác nhận trong Zalo |
+| Key Trade-off | Chịu đọc ít hơn để đổi lấy ít thao tác hơn. Muốn tự xác nhận chuyển tiền, chỉ giao AI đọc và so sánh đúng sai | Chọn dễ dùng hơn giao diện đẹp. Muốn tự xác nhận chuyển khoản, để AI tự tìm và điền thông tin | Chấp nhận tự chia tiền để có flow dễ hiểu và ví không đọc tin nhắn Zalo (*“hơi ảnh hưởng tới cái mức độ bảo mật”*), nhưng muốn phần chia tiền được tự động | Cả ba muốn tự xác nhận chuyển tiền và để AI tìm, điền hoặc so sánh thông tin. Đối lập: P02 muốn AI làm ngay trong Zalo, còn P01 không thích ví đọc tin nhắn Zalo |
 
 Chi tiết: [group-feedback-synthesis.md](group-feedback-synthesis.md)
 
 ### 5.3 Next Change (duy nhất)
-………
+*(Đề xuất, nhóm cần chốt)* Giữ A ở mức tự trị thấp và thêm một bước “Tính phần của tôi” do người dùng **tự mở** từ bill trong Zalo. Ví đề xuất số tiền kèm căn cứ (tổng bill, số người, món nếu có). Người dùng sửa được số tiền, rồi vẫn tự kiểm tra và xác nhận bằng PIN hoặc vân tay. Ví không tự đọc nhóm Zalo. Lý do và các phương án bị loại: [group-feedback-synthesis.md](group-feedback-synthesis.md#3-quyết-định-next-change-đúng-một)
 
 ### 5.4 Still Unproven
-………
+- Vế “lãng quên → bỏ sót → người chia thiếu tiền”: chỉ P01 kể từng quên, chưa ai kể bỏ sót hay người chia thiếu tiền.
+- Tester có tự tính được phần của mình không nếu không ai đưa số.
+- Người dùng còn lo bảo mật không nếu AI chỉ tính trên bill do họ tự chọn.
+- Ba option chưa dùng chung một bộ dữ liệu, và mỗi phiên chỉ có một tester có người điều phối dẫn dắt.
 
 ## 6. AI Support Log
 

@@ -25,9 +25,19 @@
 3. Còn lấn cấn / lo lắng điều gì? → “Lo lắng là không biết AI có đúng hay sai”
 
 ## 3. Bóc tách 4 tầng
-- **OBSERVED** (nguyên văn / thao tác thật, không suy đoán): Quan sát thấy tester khá là hoang mang khi không biết phải làm gì tiếp, hoặc không biết AI nhận diện đúng hay sai để so sánh.
-- **INTERPRETED** (nhóm diễn giải nguyên nhân): Do UX hơi kém
-- **DECIDED — NEXT CHANGE:** Sửa lại luồng, hoặc phải guide user cách
+- **OBSERVED** (nguyên văn / thao tác thật, không suy đoán):
+  - Quan sát thấy tester khá là hoang mang khi không biết phải làm gì tiếp, hoặc không biết AI nhận diện đúng hay sai để so sánh.
+  - A: tester vào Zalo trước, đọc từng dòng, rồi vào app ngân hàng, ấn mà không cần đọc, ấn nút chuyển và chắc chắn mình đã chuyển. Hỏi người điều phối 1 lần.
+  - B: tester đọc xong không biết phải làm gì tiếp, không chắc có đúng khoản phải chuyển không nên không ấn gì, rồi bỏ cuộc, không muốn dùng. Hỏi người điều phối 0 lần.
+  - C: tester đọc Zalo từng dòng rồi dừng lại, hiểu nhầm là phải ấn luôn là chuyển, bỏ qua bước xác nhận PIN. Hỏi người điều phối 2 lần.
+  - Ở cả ba option, tester thoát bằng cách thoát app.
+  - Tester chọn C: “Tôi chọn C vì nó có thể gửi lại tin nhắn confirm trong Zalo”. Tester muốn tự xác nhận chuyển tiền, chỉ giao AI đọc và so sánh, và lo “không biết AI có đúng hay sai”.
+- **INTERPRETED** (nhóm diễn giải nguyên nhân):
+  - Do UX hơi kém.
+  - Ở B, tester dừng vì không có căn cứ để chắc đó là khoản của mình, không phải vì thao tác khó.
+  - Ở C, nút mở đề xuất có thể bị hiểu là nút chuyển tiền luôn, nên bước PIN bị bỏ qua.
+  - Tester chọn C vì có tin xác nhận quay lại Zalo, nơi tester bắt đầu. Điều này gợi ý tester muốn kết quả hiện lại ở nơi cả nhóm cùng thấy.
+- **DECIDED — NEXT CHANGE:** *(Đề xuất theo bản tổng hợp nhóm, Việt Anh cần chốt)* Không tách thành nhiều thay đổi. Nhóm chọn một thay đổi chung: giữ A và thêm bước “Tính phần của tôi” do người dùng tự mở từ bill, có căn cứ số tiền để tester biết đó đúng là khoản của mình rồi mới xác nhận bằng PIN. Ghi chú ban đầu của Việt Anh: “Sửa lại luồng, hoặc phải guide user cách”.
 - **STILL UNPROVEN:**
   - Vế "lãng quên → bỏ sót khoản cần trả" của hypothesis: phiên này chỉ ghi tester từng phải trả lại tiền (trả lời "Có"), chưa ghi nhận tester quên hay bỏ sót.
   - Option B bị bỏ cuộc do nội dung (không chắc đúng khoản phải chuyển) hay do cách trình bày: chưa tách được, chỉ có 1 tester.
