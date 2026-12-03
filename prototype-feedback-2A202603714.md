@@ -25,9 +25,9 @@
 3. Còn lấn cấn / lo lắng điều gì? → “Lo lắng về bảo mật và độ chính xác khi dùng AI”
 
 ## 3. Bóc tách 4 tầng
-- **OBSERVED** (nguyên văn / thao tác thật, không suy đoán): ………
-- **INTERPRETED** (nhóm diễn giải nguyên nhân): ………
-- **DECIDED — NEXT CHANGE:** ………
-- **STILL UNPROVEN:** ………
+- **OBSERVED** (nguyên văn / thao tác thật, không suy đoán): Tester kéo thanh 3 lần rồi nhấn nút “Tiếp tục”
+- **INTERPRETED** (nhóm diễn giải nguyên nhân): Hành vi trên cho thấy tester muốn kiểm soát kết quả thay vì phụ thuộc hoàn toàn vào AI
+- **DECIDED — NEXT CHANGE:** Tối giản giao diện và bớt tính năng
+- **STILL UNPROVEN:** Chưa biết có bao nhiêu người muốn tự điều chỉnh hay chỉ riêng tester này
 
 > Lưu ý: Không dùng AI để bịa/chuốt lại phản hồi của tester. Giữ ranh giới giữa lời thật và diễn giải.
