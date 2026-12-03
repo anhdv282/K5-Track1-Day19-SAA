@@ -6,7 +6,7 @@
 
 **Ngày test:** 03/12/2026 (dd/mm/yyyy) · **Thời lượng:** 10 phút
 
-**Relevant Context Question:** Chưa ghi nhận câu hỏi bối cảnh và câu trả lời của tester.
+**Relevant Context Question:** “Gần đây bạn có từng gặp khó khăn khi xác nhận thông tin hoặc thao tác chuyển khoản không?” → Trả lời: “Mình lo lắng về bảo mật và độ chính xác khi dùng AI.”
 
 ## 1. Ghi chép hành vi (Fact-First) — lần lượt cho A / B / C
 
