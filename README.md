@@ -51,7 +51,7 @@ Chi tiết xem [three-option-design-sheet.md](three-option-design-sheet.md). Lin
 - **Phiên test chủ trì:** [prototype-feedback-2A202603685.md](prototype-feedback-2A202603685.md)
 
 ### Vũ Đức Anh — 2A202603714
-- **Option phụ trách:** **Option B — Khớp Nhóm** ([prototype HTML](prototype/prototype-B/index.html)) — https://chia-tien-khop-nhom.optimisticglade17.chatgpt.site
+- **Option phụ trách:** **Option B — Khớp Nhóm** ([prototype HTML](prototype/prototype-B/index.html)) — https://anhdv282.github.io/K5-Track1-Day19-SAA/prototype/prototype-B/index.html
 - **Đóng góp vào Human–AI Decision Table:** Thiết kế cơ chế hệ thống khớp sẵn danh tính, chi tiết món, số tiền và mã QR điền sẵn nội dung chuyển khoản cho từng người; giữ quyền kiểm soát cho người dùng qua nút *Cần chỉnh lại*, *Đây không phải phần của tôi* và bước tự xác nhận chuyển khoản.
 - **Hỗ trợ đồng đội:** Dựng prototype HTML tương tác và triển khai Private Site để nhóm dùng thử.
 - **Phiên test chủ trì:** [prototype-feedback-2A202603714.md](prototype-feedback-2A202603714.md)
