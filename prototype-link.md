@@ -4,7 +4,7 @@
 
 | Option | Người dựng | Công cụ (Figma / HTML / Paper) | Link | Đã mở public? |
 |---|---|---|---|---|
-| A | Nguyễn Văn Ngọc Sơn | HTML | [Chuyển tiền bằng một câu](https://claude.ai/artifact/5wfEH6D4YHQXbjUJV7E2ix) · bản GitHub Pages: https://anhdv282.github.io/K5-Track1-Day19-SAA/prototype/prototype-A/ | ☑ |
+| A | Nguyễn Văn Ngọc Sơn | HTML (GitHub Pages) | [Chuyển tiền bằng một câu](https://anhdv282.github.io/K5-Track1-Day19-SAA/prototype/prototype-A/) · tình huống có QR: [`?qr=1`](https://anhdv282.github.io/K5-Track1-Day19-SAA/prototype/prototype-A/?qr=1) · chưa có QR: [`?qr=0`](https://anhdv282.github.io/K5-Track1-Day19-SAA/prototype/prototype-A/?qr=0) | ☑ |
 | B | Vũ Đức Anh | HTML | [Khớp Nhóm](https://anhdv282.github.io/K5-Track1-Day19-SAA/prototype/prototype-B/) | ☑ |
 | C | Đặng Việt Anh | HTML/CSS/JS (GitHub Pages) | [Gợi ý khoản cần trả](https://anhdv282.github.io/K5-Track1-Day19-SAA/prototype/prototype-C/) | ☑ |
 

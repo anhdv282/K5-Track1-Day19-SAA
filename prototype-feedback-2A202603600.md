@@ -2,7 +2,7 @@
 
 **Họ tên người phỏng vấn:** Nguyễn Văn Ngọc Sơn · **Mã học viên:** 2A202603600
 **Tester / Bối cảnh:** P01 — Nguyễn Xuân Khánh Linh (phỏng vấn ngày 17)
-**Ngày test:** ……… · **Thời lượng:** ……… phút
+**Ngày test:** 03/12/2026 · **Thời lượng:** khoảng 10 phút
 **Relevant Context Question:** “Gần đây bạn có lần nào đi ăn hay đi chơi với nhóm, một người khác trả hộ, mà về sau bạn phải trả lại không?” → Trả lời: Có. Lần gần nhất là nhóm 4 bạn cấp hai đi ăn, đi karaoke box, rồi 3 người đi Grab về chung. *“bọn tớ chắc cũng phải khoảng một tuần sau đấy mới quyết toán xong ấy”*: người chi tiền *“cứ quên gửi QR”*, còn người phải trả thì *“trong lúc mà bạn ấy gửi QR có thể đang bận việc gì đấy chẳng hạn, thế xong rồi cũng quên bẵng đi mất”*. Tester cũng từng tự trả muộn: *“Mình đang rảnh… mình nhắn lên trên nhóm là ‘Gửi QR đi’ thì nó mãi không gửi. Và đến lúc mà nó gửi QR lúc đấy mình lại bận rồi… mình lại quên mất… lúc mình lại rảnh nữa thì mình mới trả lại cho họ.”*
 
 > Ghi chú về nguồn: điền từ bản ghi âm chuyển thành chữ. Nhãn người nói trong bản chuyển chữ bị lẫn ở vài chỗ, nên người nói được xác định theo nội dung câu. Câu nào không chắc ai nói thì không ghi là lời tester.

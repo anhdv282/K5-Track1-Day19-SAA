@@ -36,11 +36,11 @@ Chi tiết xem [three-option-design-sheet.md](three-option-design-sheet.md). Lin
 
 | Option | Cơ chế hoạt động (ngắn gọn) | Mức tự trị Người–AI | Link prototype |
 |---|---|---|---|
-| A — Chuyển tiền bằng một câu | Người dùng gõ tên người nhận, số tiền và lời nhắn. Ví gợi ý người nhận từ danh bạ và lịch sử chuyển tiền. Người dùng chọn người, kiểm tra lệnh rồi xác nhận bằng PIN hoặc vân tay. | Thấp (User-led / Copilot) | [Mở bản A](https://anhdv282.github.io/K5-Track1-Day19-SAA/prototype/prototype-A/) · [Mã nguồn](prototype/prototype-A/index.html) |
+| A — Chuyển tiền bằng một câu | Người dùng gõ tên người nhận, số tiền và lời nhắn. Ví gợi ý người nhận từ danh bạ và lịch sử chuyển tiền. Người dùng chọn người, kiểm tra lệnh rồi xác nhận bằng PIN hoặc vân tay. Ở tình huống có QR, người dùng còn có thể chạm QR của Minh trong Zalo để mở “Ngân hàng demo” đã điền người nhận và tự nhập số tiền. | Thấp (User-led / Copilot) | [Mở bản A](https://anhdv282.github.io/K5-Track1-Day19-SAA/prototype/prototype-A/) · [Mã nguồn](prototype/prototype-A/index.html) |
 | B — Khớp Nhóm | Ví hiển thị các món đã tính vào phần của Chi. Chi có thể bỏ món để ví tính lại số tiền, mở QR đã điền sẵn rồi bấm “Tôi đã chuyển khoản”. | Trung bình (Co-creation) | [Mở bản B](https://anhdv282.github.io/K5-Track1-Day19-SAA/prototype/prototype-B/) · [Mã nguồn](prototype/prototype-B/index.html) |
 | C — Gợi ý khoản cần trả | Từ tin chia tiền trong nhóm, ví chủ động đề xuất trả cho Minh Anh. Người dùng có thể bỏ qua, để sau hoặc mở đề xuất, kiểm tra số tiền, chọn tài khoản nhận rồi xác nhận bằng PIN hoặc vân tay. | Cao (AI-initiated with review) | [Mở bản C](https://anhdv282.github.io/K5-Track1-Day19-SAA/prototype/prototype-C/) · [Mã nguồn](prototype/prototype-C/index.html) |
 
-**Dữ liệu trong các bản hiện tại.** A dùng đúng dữ liệu trong bảng 70% của design sheet: bữa lẩu 6 người, tổng 1.200.000đ, Minh trả hộ nhưng chưa chia tiền và chưa gửi số tài khoản, phần đúng của tester là 210.000đ, danh bạ có hai người tên Minh. C dùng đoạn chat bữa bún chả, trong đó Minh Anh báo mỗi người trả 65.000đ và gửi số tài khoản. B dùng bữa lẩu do An trả hộ, với phần của Chi ban đầu là 247.000đ. Nhóm cần thống nhất dữ liệu trước khi dùng ba bản để so sánh ảnh hưởng của mức tự trị.
+**Dữ liệu trong các bản hiện tại.** A dùng dữ liệu trong bảng 70% của design sheet: bữa lẩu 6 người, tổng 1.200.000đ, Minh trả hộ nhưng chưa chia tiền, phần đúng của tester là 210.000đ, danh bạ có hai người tên Minh. A có hai tình huống do người điều phối chọn trước phiên: “Chưa có QR” (`?qr=0`, đúng contract, Minh chưa gửi số tài khoản) và “Có QR trong Zalo” (`?qr=1`, mặc định, Minh gửi thêm QR chỉ có tài khoản, không có số tiền). C dùng đoạn chat bữa bún chả, trong đó Minh Anh báo mỗi người trả 65.000đ và gửi số tài khoản. B dùng bữa lẩu do An trả hộ, với phần của Chi ban đầu là 247.000đ. Nhóm cần thống nhất dữ liệu trước khi dùng ba bản để so sánh ảnh hưởng của mức tự trị.
 
 ## 4. Đóng góp của từng thành viên
 
@@ -57,7 +57,7 @@ Chi tiết xem [three-option-design-sheet.md](three-option-design-sheet.md). Lin
 - **Phiên test chủ trì:** [prototype-feedback-2A202603714.md](prototype-feedback-2A202603714.md)
 
 ### Nguyễn Văn Ngọc Sơn — 2A202603600
-- **Option phụ trách:** **Option A — Chuyển tiền bằng một câu** (tự trị thấp) · [prototype](https://claude.ai/artifact/5wfEH6D4YHQXbjUJV7E2ix) · [mã nguồn](prototype/prototype-A/index.html)
+- **Option phụ trách:** **Option A — Chuyển tiền bằng một câu** (tự trị thấp) · [prototype](https://anhdv282.github.io/K5-Track1-Day19-SAA/prototype/prototype-A/) · [mã nguồn](prototype/prototype-A/index.html)
 - **Đóng góp vào Human–AI Decision Table:** Ở cột A, mình mô tả cách ví dùng danh bạ và lịch sử chuyển tiền để gợi ý người nhận. Người dùng tự nhập số tiền, chọn đúng người dù chỉ có một gợi ý và duyệt bằng PIN hoặc vân tay. Nếu gợi ý sai, người dùng có thể đổi người nhận, nhập tài khoản thủ công hoặc huỷ lệnh. [Bảng quyết định Người–AI](three-option-design-sheet.md#5-humanai-decision-table)
 - **Hỗ trợ đồng đội:** Mình chuẩn bị bản nháp bảng 70%/30% và phần Distance Check để nhóm đối chiếu ai khởi động giao dịch và ai chọn người nhận ở từng phương án. Mình dựng A theo đúng dữ liệu trong bảng 70% (hoá đơn lẩu 1.200.000đ, phần 210.000đ, hai người tên Minh). Giao diện ví của A khác hẳn C: giao diện kiểu chat, người dùng nhắn một câu lệnh và ví trả lời bằng danh sách người khớp rồi phiếu lệnh; không có thẻ gợi ý hay thông báo.
 - **Phiên test chủ trì:** Mình phụ trách phiên với P01 — Nguyễn Xuân Khánh Linh. [Phiếu ghi chép của phiên](prototype-feedback-2A202603600.md)
@@ -67,17 +67,17 @@ Chi tiết xem [three-option-design-sheet.md](three-option-design-sheet.md). Lin
 ### 5.1 Dữ kiện quan sát từng phiên
 - **Phiên 1 (Đặng Việt Anh):** ………
 - **Phiên 2 (Vũ Đức Anh):** ………
-- **Phiên 3 (Nguyễn Văn Ngọc Sơn):** ………
+- **Phiên 3 (Nguyễn Văn Ngọc Sơn):** Test với P01 ngày 03/12/2026, khoảng 10 phút. Ở câu hỏi bối cảnh, tester kể nhóm phải khoảng một tuần sau mới quyết toán xong, và mình từng quên trả vì QR đến đúng lúc đang bận. Ở A, tester không tự tính được phần của mình mà hỏi người điều phối, rồi chọn Trần Đức Minh, đọc lại số tài khoản, xác nhận bằng vân tay và gửi biên lai. Tester chọn A vì hiểu được flow, không thích C vì ví phải đọc tin nhắn Zalo, và muốn phần chia tiền được tự động. Người điều phối đã chỉ đường và đưa số tiền, nên dữ liệu First Action và cách tính tiền của phiên này yếu. Chi tiết: [phiếu feedback](prototype-feedback-2A202603600.md)
 
 ### 5.2 Bảng tổng hợp 3 phiên
 
 | Nội dung | Feedback 1 | Feedback 2 | Feedback 3 | Pattern / Đối lập |
 |---|---|---|---|---|
-| First Action | ……… | ……… | ……… | ……… |
-| Major Breakdown | ……… | ……… | ……… | ……… |
-| Control Taken | ……… | ……… | ……… | ……… |
-| Selected Option | ……… | ……… | ……… | ……… |
-| Key Trade-off | ……… | ……… | ……… | ……… |
+| First Action | ……… | ……… | A: hỏi *“bây giờ mình cần làm gì với mấy cái app này nhỉ?”*; người điều phối đã chỉ QR và đưa sang Ví demo trước khi tester làm (không tự phát) | ……… |
+| Major Breakdown | ……… | ……… | A: không biết phải trả bao nhiêu (*“làm thế nào để biết mình chuyển bao nhiêu?”*), người điều phối đưa số (600.000đ rồi 200.000đ; đúng là 210.000đ). B: *“không hiểu cái bill này ở đâu ra”* | ……… |
+| Control Taken | ……… | ……… | A: đọc lại số tài khoản, hỏi người điều phối để xác nhận Trần Đức Minh, xác nhận bằng vân tay, gửi biên lai vào Zalo; không dùng Sửa/Huỷ/Hoàn tác | ……… |
+| Selected Option | ……… | ……… | Option A: *“mình hiểu được cái flow của nó”*, có *“mấy cái để mình bấm”* | ……… |
+| Key Trade-off | ……… | ……… | Chấp nhận tự chia tiền để có flow dễ hiểu và ví không đọc tin nhắn Zalo (*“hơi ảnh hưởng tới cái mức độ bảo mật”*), nhưng muốn phần chia tiền được tự động | ……… |
 
 Chi tiết: [group-feedback-synthesis.md](group-feedback-synthesis.md)
 
@@ -93,4 +93,5 @@ Chi tiết: [ai-support-log.md](ai-support-log.md)
 
 - **Công cụ AI đã dùng.** Nguyễn Văn Ngọc Sơn dùng Claude Code cho Option A và Codex để rà soát repo. Vũ Đức Anh dùng ChatGPT (Private Site) cho Option B.
 - **Khâu AI hỗ trợ.** Với A, Claude Code giúp Sơn phác thảo bảng so sánh, dựng bản HTML và kiểm tra cách ví đọc số tiền, tên người nhận. Với B, ChatGPT giúp dựng luồng tương tác từ kiểm tra phần ăn đến mở QR và ghi nhận đã trả.
+- **Đợt sửa A cho bản test trên điện thoại.** Claude Code giúp Sơn thêm tin QR demo và màn “Ngân hàng demo”, thêm lựa chọn tình huống có QR / chưa có QR, sửa lỗi xác thực, đọc câu lệnh, biên lai, số dư và bố cục, rồi chạy 110 ca kiểm thử trên trình duyệt (chưa thử trên điện thoại thật). AI cũng xếp bản ghi âm phiên P01 vào phiếu feedback, chỉ dùng lời và thao tác có trong bản ghi; Sơn bổ sung ngày test và thời lượng.
 - **Điểm nhóm đã chỉnh sửa.** Sơn bác bỏ đề xuất để người dùng tự đặt nhắc vì khi hoá đơn đến muộn, họ vẫn thiếu dữ kiện để trả. Ở A, quá trình kiểm thử cũng phát hiện lỗi đọc số tiền dạng `0,065tr` và lỗi lấy tên trong lời nhắn làm người nhận.
