@@ -60,21 +60,21 @@ Vị trí trên phổ tự trị: A = Thấp (User-led / Copilot) · B = Trung b
 ## 5. Human–AI Decision Table
 | Trụ cột | Option A | Option B | Option C |
 |---|---|---|---|
-| 1. Expectation | Người dùng tự nhớ khoản cần trả, tự tính số tiền và gõ đủ lệnh. App chỉ giúp tìm đúng người nhận và tài khoản, không tự tính hay tự trả | ……… | ……… |
-| 2. Role & Agency (Act / Ask / Don't Act, vì sao) | Act: tách số tiền/lời nhắn từ câu lệnh và khớp tên với danh bạ + lịch sử (rủi ro thấp, người dùng thấy ngay). Ask: luôn bắt người dùng bấm chọn người nhận, kể cả khi chỉ một người khớp; chuyển tiền chỉ sau PIN/vân tay. Don't Act: không đọc nhóm Zalo, không tự tính số tiền, không nhắc | ……… | ……… |
-| 3. Evidence & Uncertainty | Mỗi gợi ý người nhận hiện tên, ngân hàng, số tài khoản và lịch sử ("3 lần · gần nhất 12/11", "1 lần · tháng 6"). Màn kiểm tra nói rõ số tiền và lời nhắn lấy từ câu người dùng gõ. Không có điểm tin cậy vì AI không tự chọn | ……… | ……… |
-| 4. Control & Recovery (Edit / Undo / Stop / Fallback) | Edit: sửa câu lệnh, đổi người nhận, sửa số tiền/lời nhắn/số tài khoản (số âm, 0, sai định dạng bị chặn). Stop: Huỷ ở màn kiểm tra, Huỷ ở bàn phím PIN. Undo: "Hoàn tác (còn 5 phút)" sau khi chuyển. Fallback: "Nhập số tài khoản" / "Không thấy đúng người · nhập số tài khoản" | ……… | ……… |
+| 1. Expectation | Người dùng tự nhớ khoản cần trả, tự tính số tiền và gõ đủ lệnh. App chỉ giúp tìm đúng người nhận và tài khoản, không tự tính hay tự trả | ……… | Người dùng không cần nhớ hay tự tính: ví đọc tin chia tiền trong nhóm Zalo (đã được cho phép) và đề xuất khoản cần trả. Người dùng chỉ duyệt, sửa hoặc từ chối; ví không tự trả |
+| 2. Role & Agency (Act / Ask / Don't Act, vì sao) | Act: tách số tiền/lời nhắn từ câu lệnh và khớp tên với danh bạ + lịch sử (rủi ro thấp, người dùng thấy ngay). Ask: luôn bắt người dùng bấm chọn người nhận, kể cả khi chỉ một người khớp; chuyển tiền chỉ sau PIN/vân tay. Don't Act: không đọc nhóm Zalo, không tự tính số tiền, không nhắc | ……… | Act: phát hiện khoản có thể nợ từ tin nhóm, điền sẵn người nhận, số tiền, lời nhắn. Ask: luôn bắt xác nhận bằng PIN/vân tay; khi chưa chắc tài khoản nhận thì hỏi (dùng số trong tin 13:58 hoặc nhập tay). Don't Act: không tự chuyển tiền |
+| 3. Evidence & Uncertainty | Mỗi gợi ý người nhận hiện tên, ngân hàng, số tài khoản và lịch sử ("3 lần · gần nhất 12/11", "1 lần · tháng 6"). Màn kiểm tra nói rõ số tiền và lời nhắn lấy từ câu người dùng gõ. Không có điểm tin cậy vì AI không tự chọn | ……… | Thẻ gợi ý nêu căn cứ ("Mỗi người 65.000", nhóm Zalo 13:45), link "Vì sao hiện gợi ý này?", nhãn "AI tự phát hiện", độ tự tin (Cao/Trung bình) và độ tin cậy của số tài khoản |
+| 4. Control & Recovery (Edit / Undo / Stop / Fallback) | Edit: sửa câu lệnh, đổi người nhận, sửa số tiền/lời nhắn/số tài khoản (số âm, 0, sai định dạng bị chặn). Stop: Huỷ ở màn kiểm tra, Huỷ ở bàn phím PIN. Undo: "Hoàn tác (còn 5 phút)" sau khi chuyển. Fallback: "Nhập số tài khoản" / "Không thấy đúng người · nhập số tài khoản" | ……… | Edit: sửa người nhận, số tiền, lời nhắn, tài khoản. Stop: Quay lại, Không phải khoản của tôi, Nhắc lại sau. Undo: Hoàn tác (còn 5 phút). Fallback: Chuyển tiền thủ công, Nhập tay số tài khoản, Tắt gợi ý tự động & gỡ quyền |
 
 ### Chi tiết bổ sung
 | | Option A | Option B | Option C |
 |---|---|---|---|
-| Cost of Failure | Chuyển nhầm người trùng tên (Trần Đức Minh/Nguyễn Minh) hoặc sai số tiền do người dùng tự tính sai phần chia chung | ……… | ……… |
-| Preview / Edit / Reject / Stop / Undo có sẵn | Preview (màn kiểm tra) · Edit (mọi trường) · Reject (bỏ qua gợi ý, nhập tay) · Stop (Huỷ trước PIN) · Undo (5 phút sau khi chuyển) | ……… | ……… |
-| Reset Path | Nút "↺ Làm lại từ đầu" dưới khung điện thoại (phím R cho người điều phối) đưa về màn Zalo ban đầu, xoá câu lệnh và form | ……… | ……… |
+| Cost of Failure | Chuyển nhầm người trùng tên (Trần Đức Minh/Nguyễn Minh) hoặc sai số tiền do người dùng tự tính sai phần chia chung | ……… | AI báo nhầm khoản nợ hoặc điền sai số tiền/tài khoản; người dùng tin và duyệt mà không kiểm tra (đã thấy tester bỏ qua bước PIN do hiểu nhầm) |
+| Preview / Edit / Reject / Stop / Undo có sẵn | Preview (màn kiểm tra) · Edit (mọi trường) · Reject (bỏ qua gợi ý, nhập tay) · Stop (Huỷ trước PIN) · Undo (5 phút sau khi chuyển) | ……… | Preview (màn xác nhận điền sẵn) · Edit (mọi trường) · Reject (Không phải khoản của tôi) · Stop (Quay lại, Nhắc lại sau) · Undo (5 phút sau khi chuyển) |
+| Reset Path | Nút "↺ Làm lại từ đầu" dưới khung điện thoại (phím R cho người điều phối) đưa về màn Zalo ban đầu, xoá câu lệnh và form | ……… | Nút "↺ Làm lại từ đầu" dưới khung điện thoại hoặc phím R đưa về màn Zalo ban đầu |
 
 ### Feedback & Data Check (nếu có học/ghi nhớ)
-- Tác động của Like/Dislike: ………
-- Quyền riêng tư dữ liệu / quyền xóa: ………
+- Tác động của Like/Dislike: (Option C) 👍/👎 và lý do sai được lưu trên máy, chỉ ảnh hưởng gợi ý lần sau, không gửi đi
+- Quyền riêng tư dữ liệu / quyền xóa: (Option C) ví chỉ đọc tin chia tiền khi người dùng cho phép; có thể "Tắt gợi ý tự động & gỡ quyền" bất cứ lúc nào
 
 ## 6. Prototype Annotation (chỉ dành cho người điều phối)
 ### Option A
@@ -94,6 +94,6 @@ Vị trí trên phổ tự trị: A = Thấp (User-led / Copilot) · B = Trung b
 - Do not explain: ………
 
 ### Option C
-- Kỳ vọng tester sẽ: ………
-- Watch for: ………
-- Do not explain: ………
+- Kỳ vọng tester sẽ: đọc tin hoá đơn trong nhóm Zalo, thấy thẻ "Gợi ý khoản cần trả", bấm "Xem & chuyển", kiểm tra người nhận, 65.000đ và tài khoản, rồi xác nhận bằng PIN hoặc vân tay.
+- Watch for: tester có đọc căn cứ và số tiền hay bấm luôn; có hiểu "Xem & chuyển" chưa phải là chuyển; có bỏ qua bước PIN không; có dùng Không phải khoản của tôi, Nhắc lại sau, Sửa, Hoàn tác không; có nhờ người điều phối giúp ở bước nào (ghi nguyên văn).
+- Do not explain: bước PIN là bước chốt, thẻ gợi ý chỉ là đề xuất, ý nghĩa nhãn "Độ tin cậy", cách hoạt động của quyền đọc tin, các phím tắt của người điều phối.

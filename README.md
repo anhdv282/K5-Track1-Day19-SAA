@@ -45,9 +45,9 @@ Chi tiết xem [three-option-design-sheet.md](three-option-design-sheet.md). Lin
 ## 4. Đóng góp của từng thành viên
 
 ### Đặng Việt Anh — 2A202603685
-- **Option phụ trách:** ………
-- **Đóng góp vào Human–AI Decision Table:** ………
-- **Hỗ trợ đồng đội:** ………
+- **Option phụ trách:** **Option C**
+- **Đóng góp vào Human–AI Decision Table:** ở C AI tự phát hiện khoản nợ, điền sẵn và nhắn chuyển tiền.
+- **Hỗ trợ đồng đội:** hỗ trợ bản nháp để lên kịch bản phỏng vấn tester
 - **Phiên test chủ trì:** [prototype-feedback-2A202603685.md](prototype-feedback-2A202603685.md)
 
 ### Vũ Đức Anh — 2A202603714

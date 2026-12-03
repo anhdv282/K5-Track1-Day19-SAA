@@ -33,6 +33,5 @@
   - Option B bị bỏ cuộc do nội dung (không chắc đúng khoản phải chuyển) hay do cách trình bày: chưa tách được, chỉ có 1 tester.
   - Option C bị bỏ qua bước PIN do thiết kế nút hay do tester hiểu nhầm: chưa biết, cần thêm tester.
   - Mong muốn tích hợp AI vào Zalo: mới nghe từ 1 tester, chưa biết có phổ biến không.
-  - Lý do tester chọn C và điều họ chịu đánh đổi: chưa ghi (ô Trade-offs và 3 câu so sánh còn trống).
 
 > Lưu ý: Không dùng AI để bịa/chuốt lại phản hồi của tester. Giữ ranh giới giữa lời thật và diễn giải.
