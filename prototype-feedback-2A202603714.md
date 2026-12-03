@@ -6,7 +6,7 @@
 
 **Ngày test:** 03/12/2026 (dd/mm/yyyy) · **Thời lượng:** 10 phút
 
-**Relevant Context Question:** “Gần đây bạn có từng gặp khó khăn khi ……… không?” → Trả lời: ………
+**Relevant Context Question:** Chưa ghi nhận câu hỏi bối cảnh và câu trả lời của tester.
 
 ## 1. Ghi chép hành vi (Fact-First) — lần lượt cho A / B / C
 
